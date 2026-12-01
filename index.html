@@ -714,19 +714,23 @@ AI한테 시키면 됩니다.
     DATA=data;
     render();
     bindCopy(); bindTabs(); bindSearch(); bindTodos();
-    if(location.protocol==="file:"){
+    if(location.protocol==="file:" && !window.__DASH_DATA__){
       $("#loadWarn").innerHTML='<div class="banner">이 파일을 직접 열면 <code>data.json</code>을 못 읽어 일부가 비어 보일 수 있어요. 배포 주소(GitHub Pages)로 열면 항상 최신 데이터로 뜹니다.</div>';
     }
   }
 
-  fetch("data.json?t="+Date.now(), {cache:"no-store"})
-    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-    .then(boot)
-    .catch(function(err){
-      console.error(err);
-      $("#loadWarn").innerHTML='<div class="banner">데이터(<code>data.json</code>)를 불러오지 못했습니다. 네트워크를 확인하거나 잠시 뒤 새로고침해 주세요.</div>';
-      $$("#main [id]").forEach(function(n){ if(n.children.length===0 && n.tagName!=="SECTION") n.innerHTML='<div class="empty">데이터 없음</div>'; });
-    });
+  if(window.__DASH_DATA__){
+    boot(window.__DASH_DATA__);
+  } else {
+    fetch("data.json?t="+Date.now(), {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(boot)
+      .catch(function(err){
+        console.error(err);
+        $("#loadWarn").innerHTML='<div class="banner">데이터(<code>data.json</code>)를 불러오지 못했습니다. 네트워크를 확인하거나 잠시 뒤 새로고침해 주세요.</div>';
+        $$("#main [id]").forEach(function(n){ if(n.children.length===0 && n.tagName!=="SECTION") n.innerHTML='<div class="empty">데이터 없음</div>'; });
+      });
+  }
 })();
 </script>
 </body>

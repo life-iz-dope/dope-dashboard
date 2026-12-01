@@ -214,6 +214,42 @@ section{margin:26px 0 8px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .banner{margin:14px 0 0;background:#fff;border:1px solid #f3d9b5;color:#8a5a00;background:#fff8ec;border-radius:12px;padding:11px 13px;font-size:12.5px}
 
+/* filter chips */
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.fchip{border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;transition:.15s}
+.fchip:hover{border-color:#d7dde5;color:var(--text)}
+.fchip.on{background:#191f28;border-color:#191f28;color:#fff}
+.fchip .c{font-size:11px;opacity:.7;margin-left:3px}
+
+/* idea list */
+.idea{padding:14px 15px;display:flex;flex-direction:column;gap:5px}
+.idea .ih{display:flex;align-items:center;gap:7px}
+.idea .no{font-size:11.5px;font-weight:800;color:var(--muted);min-width:20px}
+.idea .it{font-size:14px;font-weight:750;line-height:1.42;letter-spacing:-.01em;margin:0}
+.idea .ic{font-size:12.6px;color:var(--sub);line-height:1.55;margin:0}
+.idea .ikw{font-size:11.8px;color:var(--accent);font-weight:650;line-height:1.45}
+.idea .isrc{font-size:11.5px;color:var(--muted);word-break:break-all}
+
+/* draft status check */
+.stbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.stbtn{border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12px;font-weight:700;padding:7px 10px;border-radius:9px;cursor:pointer;transition:.15s}
+.stbtn:hover{border-color:#cfd6df}
+.stbtn.on[data-st="draft"]{background:var(--accent-soft);border-color:#cfe2ff;color:var(--accent)}
+.stbtn.on[data-st="fix"]{background:var(--warn-soft);border-color:#f4ddb8;color:var(--warn)}
+.stbtn.on[data-st="done"]{background:var(--good-soft);border-color:#cdeee1;color:var(--good)}
+.memo{width:100%;margin-top:8px;border:1px solid var(--line);background:#fbfcfd;border-radius:9px;padding:8px 10px;font:inherit;font-size:12.5px;color:var(--text);outline:none}
+.memo:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(49,130,246,.1);background:#fff}
+.memo::placeholder{color:#a9b1bb}
+.sum{display:flex;gap:10px;flex-wrap:wrap;font-size:12.3px;color:var(--sub);font-weight:700;margin:0 0 10px}
+.sum b{font-weight:800}
+
+/* voc */
+.voc-item{padding:11px 0;border-top:1px solid var(--line-soft)}
+.voc-item:first-of-type{border-top:0;padding-top:2px}
+.voc-item .vn{font-size:13.6px;font-weight:750;letter-spacing:-.01em}
+.voc-item .vp{font-size:11.8px;color:var(--muted);font-weight:650;margin-top:1px}
+.voc-item .vw{font-size:12.6px;color:var(--sub);margin-top:3px}
+
 @media (max-width:900px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .g3{grid-template-columns:repeat(2,1fr)}
@@ -285,11 +321,19 @@ section{margin:26px 0 8px}
   <!-- 1. 글감 · 캐러셀 -->
   <section id="sec-topics" data-section="topics">
     <div class="sec-head">
-      <h2>오늘의 AI 글감</h2>
+      <h2>① 추천 픽 Top 5</h2>
       <span class="cnt" id="cntTopics"></span>
-      <span class="hint">추천 Top 5 · 제목 누르면 복사</span>
+      <span class="hint">제목 누르면 복사</span>
     </div>
     <div class="grid" id="topics"></div>
+
+    <div class="sec-head" style="margin-top:28px">
+      <h2>② 전체 수집 글감</h2>
+      <span class="cnt" id="cntIdeas"></span>
+      <span class="hint">카테고리 필터 · 검색 연동</span>
+    </div>
+    <div class="fchips" id="ideaFilters"></div>
+    <div class="grid g2" id="ideas"></div>
 
     <div class="sec-head" style="margin-top:26px">
       <h2>인스타 AI 캐러셀 10계정</h2>
@@ -310,8 +354,13 @@ section{margin:26px 0 8px}
       <h2>블로그 원고 · 임시저장 · 발행 대기</h2>
       <span class="cnt" id="cntDrafts"></span>
     </div>
-    <div class="sec-head" style="margin:0 0 10px"><span class="cnt" id="naverLabel"></span></div>
+    <div class="banner" id="draftsChecked"></div>
+    <div class="sum" id="draftSum"></div>
+    <div class="fchips" id="draftFilters"></div>
+    <div class="sec-head" style="margin:4px 0 10px"><span class="cnt" id="naverLabel"></span></div>
     <div class="grid g2" id="draftsNaver"></div>
+    <div class="sec-head" style="margin:20px 0 10px"><span class="cnt" id="publishedLabel"></span></div>
+    <div class="grid g2" id="draftsPublished"></div>
     <div class="sec-head" style="margin:20px 0 10px"><span class="cnt" id="filesLabel"></span></div>
     <div class="grid g2" id="draftsFiles"></div>
   </section>
@@ -323,6 +372,7 @@ section{margin:26px 0 8px}
       <span class="cnt" id="cntCommerce"></span>
     </div>
     <div class="card" id="commerce"></div>
+    <div class="card" id="voc" style="margin-top:12px"></div>
 
     <div class="grid g2" style="margin-top:12px">
       <div class="card" id="sponsor"></div>
@@ -511,6 +561,30 @@ AI한테 시키면 됩니다.
     $("#cntTopics").textContent = DATA.topics.length+"건 · 1~3안";
   }
 
+  var ideaCat = "all";
+  function renderIdeaFilters(){
+    var box=$("#ideaFilters");
+    var list=DATA.ideaFilters || [{key:"all",label:"전체"}];
+    box.innerHTML=list.map(function(f){
+      var n = f.key==="all" ? (DATA.allIdeas||[]).length : (DATA.allIdeas||[]).filter(function(i){ return i.cat===f.key; }).length;
+      return '<button class="fchip'+(ideaCat===f.key?" on":"")+'" data-idea-cat="'+esc(f.key)+'">'+esc(f.label)+'<span class="c">'+n+'</span></button>';
+    }).join("");
+  }
+  function renderIdeas(){
+    var box=$("#ideas"), all=DATA.allIdeas||[];
+    box.innerHTML = all.map(function(i){
+      return '<article class="card idea searchable" data-sec="topics" data-cat="'+esc(i.cat)+'">'+
+        '<div class="ih"><span class="no">'+i.n+'</span><span class="tag">'+esc(i.cat)+'</span></div>'+
+        '<p class="it">'+esc(i.title)+'</p>'+
+        '<p class="ic">'+esc(i.core)+'</p>'+
+        '<div class="ikw">🔍 '+esc(i.kw)+'</div>'+
+        '<a class="isrc" href="'+esc(i.url)+'" target="_blank" rel="noopener">출처 ↗ '+esc(i.url.replace(/^https?:\/\//,"").split("/")[0])+'</a>'+
+      '</article>';
+    }).join("");
+    $("#cntIdeas").textContent = all.length+"건 전체";
+    renderIdeaFilters();
+  }
+
   function renderAccounts(){
     var box=$("#accounts");
     box.innerHTML = DATA.accounts.map(function(a){
@@ -556,22 +630,89 @@ AI한테 시키면 됩니다.
     $("#sampleLabel").textContent = s.label;
   }
 
+  // ---------- draft status check ----------
+  var ST = {
+    draft:{label:"📝 임시저장", pill:"idle"},
+    fix:{label:"🛠️ 수정필요", pill:"warn"},
+    done:{label:"✅ 발행완료", pill:"good"}
+  };
+  var draftSt = "all";
+  function dkey(id){ return "dope-draft:"+id; }
+  function defaultStatus(d){
+    if(d.status==="발행완료") return "done";
+    if(d.status==="수정필요") return "fix";
+    return "draft";
+  }
+  function dstate(d){
+    try{
+      var raw=localStorage.getItem(dkey(d.id));
+      if(raw){ var o=JSON.parse(raw); if(o && ST[o.s]) return {s:o.s, m:o.m||""}; }
+    }catch(e){}
+    return {s:defaultStatus(d), m:""};
+  }
+  function saveDstate(id, st, memo){
+    try{ localStorage.setItem(dkey(id), JSON.stringify({s:st, m:memo||""})); }catch(e){}
+  }
+  function allDrafts(){
+    var d=DATA.drafts||{};
+    return [].concat(d.naver||[], d.published||[], d.files||[]);
+  }
   function draftCard(d){
-    return '<article class="card draft searchable" data-sec="drafts">'+
+    var st=dstate(d), cur=ST[st.s];
+    var link = d.url ? '<a class="chip" href="'+esc(d.url)+'" target="_blank" rel="noopener" style="color:var(--accent)">글 보기 ↗</a>' : '';
+    var memo = st.m || "";
+    return '<article class="card draft searchable" data-sec="drafts" data-draft="'+esc(d.id)+'" data-status="'+st.s+'">'+
       '<div class="dhead"><div class="dtitle">'+esc(d.title)+'</div>'+
-        '<span class="pill '+esc(d.level)+'">'+esc(d.status)+'</span></div>'+
-      '<div class="meta"><span class="chip">'+esc(d.cat)+'</span><span class="chip">'+esc(d.date)+'</span></div>'+
+        '<span class="pill '+cur.pill+'" data-role="dpill">'+cur.label+'</span></div>'+
+      '<div class="meta"><span class="chip">'+esc(d.cat)+'</span><span class="chip">'+esc(d.date)+'</span>'+link+'</div>'+
       '<div class="note">'+esc(d.note)+'</div>'+
       '<div class="nextstep">'+esc(d.todo)+'</div>'+
+      '<div class="stbar">'+
+        ['draft','fix','done'].map(function(k){
+          return '<button class="stbtn'+(st.s===k?" on":"")+'" data-st="'+k+'" data-for="'+esc(d.id)+'">'+ST[k].label+'</button>';
+        }).join("")+
+      '</div>'+
+      '<input class="memo" data-memo="'+esc(d.id)+'" value="'+esc(memo)+'" placeholder="메모 — 예: 썸네일 교체, 공정위 표시 필요" autocomplete="off" />'+
     '</article>';
+  }
+  function renderDraftFilters(){
+    var box=$("#draftFilters");
+    if(!box) return;
+    var all=allDrafts();
+    var cnt={draft:0,fix:0,done:0};
+    all.forEach(function(d){ cnt[dstate(d).s]++; });
+    var list=[{k:"all",l:"전체",n:all.length},{k:"draft",l:"📝 임시저장",n:cnt.draft},{k:"fix",l:"🛠️ 수정필요",n:cnt.fix},{k:"done",l:"✅ 발행완료",n:cnt.done}];
+    box.innerHTML=list.map(function(f){
+      return '<button class="fchip'+(draftSt===f.k?" on":"")+'" data-draft-st="'+f.k+'">'+f.l+'<span class="c">'+f.n+'</span></button>';
+    }).join("");
+    var sum=$("#draftSum");
+    if(sum) sum.innerHTML='<b style="color:var(--accent)">📝 '+cnt.draft+'</b><b style="color:var(--warn)">🛠️ '+cnt.fix+'</b><b style="color:var(--good)">✅ '+cnt.done+'</b><span style="font-weight:600;color:var(--muted)">카드에서 직접 눌러 바뀝니다 · 메모는 자동 저장</span>';
   }
   function renderDrafts(){
     var d=DATA.drafts;
     $("#naverLabel").textContent=d.naverLabel;
+    $("#publishedLabel").textContent=d.publishedLabel;
     $("#filesLabel").textContent=d.filesLabel;
+    $("#draftsChecked").textContent="확인: "+(d.checkedAt||"");
     $("#draftsNaver").innerHTML=d.naver.map(draftCard).join("");
+    if($("#draftsPublished")) $("#draftsPublished").innerHTML=(d.published||[]).map(draftCard).join("");
     $("#draftsFiles").innerHTML=d.files.map(draftCard).join("");
-    $("#cntDrafts").textContent=(d.naver.length+d.files.length)+"편";
+    $("#cntDrafts").textContent=allDrafts().length+"편 · 체크 상태 저장됨";
+    renderDraftFilters();
+  }
+
+  function renderVoc(){
+    var box=$("#voc"); if(!box) return;
+    var v=(DATA.commerce||{}).vocTop5; if(!v){ box.remove(); return; }
+    box.innerHTML =
+      '<div class="sec-head" style="margin-bottom:8px"><h2 style="font-size:16px">'+esc(v.title)+'</h2>'+
+      '<span class="chip" style="margin-left:auto">'+esc(v.asOf)+'</span></div>'+
+      v.items.map(function(it,i){
+        return '<div class="voc-item"><div class="vn">'+(i+1)+'. '+esc(it.name)+'</div>'+
+          '<div class="vp">'+esc(it.price)+'</div>'+
+          '<div class="vw">'+esc(it.why)+'</div></div>';
+      }).join("")+
+      (v.warnings && v.warnings.length ? '<ul class="tick" style="margin-top:10px">'+v.warnings.map(function(w){ return '<li>'+esc(w)+'</li>'; }).join("")+'</ul>' : '');
   }
 
   function renderCommerce(){
@@ -680,17 +821,70 @@ AI한테 시키면 됩니다.
   function applySearch(v){
     var term=(v||"").trim().toLowerCase();
     $$(".searchable").forEach(function(node){
-      node.classList.toggle("hide", !!term && node.textContent.toLowerCase().indexOf(term)===-1);
+      var ok = !term || node.textContent.toLowerCase().indexOf(term)!==-1;
+      if(ok && node.classList.contains("idea") && ideaCat!=="all"){
+        ok = node.getAttribute("data-cat")===ideaCat;
+      }
+      if(ok && node.classList.contains("draft") && draftSt!=="all"){
+        ok = node.getAttribute("data-status")===draftSt;
+      }
+      node.classList.toggle("hide", !ok);
     });
     $$("[data-section]").forEach(function(sec){
       var items=$$("[data-sec]", sec);
       if(!items.length) return;
       var visible=items.some(function(n){ return !n.classList.contains("hide"); });
       var empty=$("[data-empty]", sec);
-      if(!visible && term && !empty){
-        empty=el('<div class="empty" data-empty>검색 결과가 없습니다</div>');
+      if(!visible && (term || ideaCat!=="all" || draftSt!=="all") && !empty){
+        empty=el('<div class="empty" data-empty>조건에 맞는 항목이 없습니다</div>');
         sec.appendChild(empty);
       } else if(visible && empty){ empty.remove(); }
+    });
+  }
+
+  function bindFilters(){
+    document.addEventListener("click", function(e){
+      var ic=e.target.closest("[data-idea-cat]");
+      if(ic){
+        ideaCat=ic.getAttribute("data-idea-cat");
+        $$("#ideaFilters .fchip").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-idea-cat")===ideaCat); });
+        applySearch($("#q").value);
+        return;
+      }
+      var dc=e.target.closest("[data-draft-st]");
+      if(dc){
+        draftSt=dc.getAttribute("data-draft-st");
+        $$("#draftFilters .fchip").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-draft-st")===draftSt); });
+        applySearch($("#q").value);
+      }
+    });
+  }
+
+  function bindDraftCheck(){
+    document.addEventListener("click", function(e){
+      var b=e.target.closest(".stbtn[data-st]");
+      if(!b) return;
+      var card=b.closest(".draft[data-draft]");
+      if(!card) return;
+      var id=card.getAttribute("data-draft");
+      var st=b.getAttribute("data-st");
+      var memoInput=$('[data-memo="'+id+'"]', card);
+      var ok=ST[st] ? st : "draft";
+      saveDstate(id, ok, memoInput ? memoInput.value : "");
+      card.setAttribute("data-status", ok);
+      var pill=$('[data-role="dpill"]', card);
+      if(pill){ pill.className="pill "+ST[ok].pill; pill.textContent=ST[ok].label; }
+      $$(".stbtn", card).forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-st")===ok); });
+      renderDraftFilters();
+      applySearch($("#q").value);
+      toast("상태 저장 · "+ST[ok].label);
+    });
+    document.addEventListener("input", function(e){
+      var m=e.target.closest(".memo[data-memo]");
+      if(!m) return;
+      var card=m.closest(".draft[data-draft]");
+      if(!card) return;
+      saveDstate(card.getAttribute("data-draft"), card.getAttribute("data-status")||"draft", m.value);
     });
   }
   function bindTodos(){
@@ -720,17 +914,19 @@ AI한테 시키면 됩니다.
   function render(){
     renderHeader();
     renderTopics();
+    renderIdeas();
     renderAccounts();
     renderSample();
     renderDrafts();
     renderCommerce();
+    renderVoc();
     renderPoints();
   }
 
   function boot(data){
     DATA=data;
     render();
-    bindCopy(); bindTabs(); bindSearch(); bindTodos();
+    bindCopy(); bindTabs(); bindSearch(); bindTodos(); bindFilters(); bindDraftCheck();
     if(location.protocol==="file:" && !window.__DASH_DATA__){
       $("#loadWarn").innerHTML='<div class="banner">이 파일을 직접 열면 <code>data.json</code>을 못 읽어 일부가 비어 보일 수 있어요. 배포 주소(GitHub Pages)로 열면 항상 최신 데이터로 뜹니다.</div>';
     }

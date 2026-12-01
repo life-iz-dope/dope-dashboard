@@ -150,7 +150,7 @@ section{margin:26px 0 8px}
 .pill.good{background:var(--good-soft);color:var(--good)}
 .pill.new{background:var(--accent-soft);color:var(--accent)}
 .draft .note{font-size:12.8px;color:var(--sub)}
-.draft .todo{font-size:12.5px;color:var(--accent);background:var(--accent-soft);border-radius:9px;padding:7px 10px;font-weight:600}
+.draft .nextstep{font-size:12.5px;color:var(--accent);background:var(--accent-soft);border-radius:9px;padding:8px 10px;font-weight:600}
 
 /* commerce */
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
@@ -561,7 +561,7 @@ AI한테 시키면 됩니다.
         '<span class="pill '+esc(d.level)+'">'+esc(d.status)+'</span></div>'+
       '<div class="meta"><span class="chip">'+esc(d.cat)+'</span><span class="chip">'+esc(d.date)+'</span></div>'+
       '<div class="note">'+esc(d.note)+'</div>'+
-      '<div class="todo">'+esc(d.todo)+'</div>'+
+      '<div class="nextstep">'+esc(d.todo)+'</div>'+
     '</article>';
   }
   function renderDrafts(){
@@ -694,7 +694,7 @@ AI한테 시키면 됩니다.
   }
   function bindTodos(){
     document.addEventListener("click", function(e){
-      var row=e.target.closest(".todo");
+      var row=e.target.closest(".todo[data-id]");
       if(row) toggleTodo(row);
       if(e.target.id==="todoReset"){
         DATA.todos.forEach(function(t){ localStorage.removeItem("dope-todo:"+t.id); });

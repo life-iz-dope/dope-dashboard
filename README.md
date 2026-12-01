@@ -23,6 +23,14 @@ GitHub Pages로 배포되며, 주소 하나만 북마크해 두면 됩니다.
 
 `todos`의 체크 상태는 방문자 브라우저(localStorage)에만 저장되므로 `data.json`과 무관합니다.
 
+## 아이폰 홈 화면에 추가 (앱처럼 쓰기)
+
+사파리에서 배포 주소를 연 뒤 **공유 → 홈 화면에 추가**를 누르면 주소창 없이 전체 화면으로 열립니다.
+
+- `apple-mobile-web-app-capable` / `apple-mobile-web-app-status-bar-style` / `apple-mobile-web-app-title`(`김도프 비서실`) 메타 포함
+- 아이콘: `apple-touch-icon.png` (180×180), `favicon-32.png`, `icon-192/512.png`
+- 홈 화면 앱은 밝은 상태바 + 라이트 배경으로 뜨고, 상단·하단에 안전영역(`safe-area-inset`) 여백을 둡니다.
+
 ## 로컬에서 보기
 
 `data.json`을 읽어오므로 로컬 서버로 열어야 합니다.

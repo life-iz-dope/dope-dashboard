@@ -587,7 +587,7 @@ section{margin:26px 0 8px}
 
   function regView(o){
     if(!o || !o.id || !o.body) return;
-    VIEW[o.id]={ title:o.title||"초안", cat:o.cat||"", date:o.date||"", source:o.bodySource||o.source||"", body:o.body, titles:o.titles||[] };
+    VIEW[o.id]={ title:o.title||"초안", cat:o.cat||"", date:o.date||"", source:o.bodySource||o.source||"", body:o.body, titles:o.titles||[], tags:o.tags||[] };
   }
   function collectViews(){
     VIEW={};
@@ -625,6 +625,10 @@ section{margin:26px 0 8px}
         d.titles.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ol></div>';
     }
     html+=mdToHtml(d.body);
+    if(d.tags && d.tags.length){
+      html+='<div class="mtitles" style="margin:16px 0 0"><div class="lbl">발행용 태그 '+d.tags.length+'개 (본문 제외 · 발행 창 입력용)</div>'+
+        copyRow(d.tags.join(", "), "태그 복사")+'</div>';
+    }
     $("#mBody").innerHTML=html;
     $("#mBody").scrollTop=0;
     var cid="m:"+id; COPY[cid]=d.body;

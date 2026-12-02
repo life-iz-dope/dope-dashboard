@@ -44,7 +44,6 @@ def clean_titles(block):
 
 
 # ---------- 파일별 추출기 ----------
-
 def nod_sample():
     """downloads/blog-sample-aiscene-nod-2026-12-02.md → 제목안 3개 + 본문"""
     src = rd("blog-sample-aiscene-nod-2026-12-02.md")
@@ -58,26 +57,25 @@ def nod_sample():
     return {"titles": clean_titles(tm.group(1)), "body": bm.group(1).strip()}
 
 
-def insta_piece(seg):
-    tm = re.search(r"## 제목안 3개\n(.*?)\n\n", seg, re.S)
-    bm = re.search(r"## 본문\n(.*)$", seg, re.S)
-    if not tm or not bm:
-        return None
-    return {"titles": clean_titles(tm.group(1)), "body": bm.group(1).strip().rstrip("-").strip()}
-
-
-def insta_two():
-    """downloads/insta-ai-blog-2026-12-02.md → 1편 / 2편"""
+def insta_pieces():
+    """downloads/insta-ai-blog-2026-12-02.md → 1·2·3편 [{titles, body, tags}]"""
     src = rd("insta-ai-blog-2026-12-02.md")
     if not src:
-        return None, None
-    try:
-        i1 = src.index("# 1편 본문")
-        i2 = src.index("# 2편 본문")
-    except ValueError:
-        warn("인스타 변환 파일 구조가 바뀌었습니다")
-        return None, None
-    return insta_piece(src[i1:i2]), insta_piece(src[i2:])
+        return []
+    parts = re.split(r"\n# (\d편\..*?)\n", src)
+    out = []
+    for i in range(1, len(parts), 2):
+        name, seg = parts[i], parts[i + 1]
+        tm = re.search(r"## 제목안 3개\n(.*?)\n\n## 본문", seg, re.S)
+        bm = re.search(r"## 본문\n(.*?)\n### 발행용 태그", seg, re.S)
+        gm = re.search(r"### 발행용 태그.*?\n(.+)", seg)
+        if not tm or not bm:
+            warn("%s 구조를 못 찾았습니다" % name)
+            continue
+        tags = [t.strip() for t in gm.group(1).strip().split(",") if t.strip()] if gm else []
+        out.append({"name": name, "titles": clean_titles(tm.group(1)),
+                    "body": bm.group(1).strip(), "tags": tags})
+    return out
 
 
 def travel_sections():
@@ -140,7 +138,7 @@ def main():
         print("  · %s ← %s (%d자)" % (did, source, len(body)))
 
     nod = nod_sample()
-    p1, p2 = insta_two()
+    insta = insta_pieces()
     sec = travel_sections()
     full_travel = travel_full()
 
@@ -162,37 +160,23 @@ def main():
         if s:
             attach(did, s["body"], "downloads/travel-affiliate-drafts-4posts-2026-11-24.md")
 
-    # 3) 카드뉴스 변환 샘플 3편
+    # 3) 카드뉴스 변환 샘플 3편 (인스타 → 블로그)
+    old_items = {it.get("id"): it for it in data.get("sample", {}).get("items", [])}
+    badges = ["1편", "2편", "3편"]
     items = []
-    if nod:
+    for idx, p in enumerate(insta[:3]):
+        iid = "s%02d" % (idx + 1)
+        old = old_items.get(iid, {})
         items.append({
-            "id": "s01",
-            "badge": "Nod 샘플",
-            "title": nod["titles"][0],
-            "titles": nod["titles"],
-            "body": nod["body"],
-            "source": "downloads/blog-sample-aiscene-nod-2026-12-02.md",
-            "meta": "@aiscene.kr 12/01 · 오픈소스 AI 비서 Nod 카드 9장",
-        })
-    if p1:
-        items.append({
-            "id": "s02",
-            "badge": "1편",
-            "title": p1["titles"][0],
-            "titles": p1["titles"],
-            "body": p1["body"],
-            "source": "downloads/insta-ai-blog-2026-12-02.md",
-            "meta": "@joshproductletter 12/01 · AI 업무 도구 8개",
-        })
-    if p2:
-        items.append({
-            "id": "s03",
-            "badge": "2편",
-            "title": p2["titles"][0],
-            "titles": p2["titles"],
-            "body": p2["body"],
-            "source": "downloads/insta-ai-blog-2026-12-02.md",
-            "meta": "@vibe.trender 12/01 · 클로드에 PDF 넣지 마세요",
+            "id": iid,
+            "badge": badges[idx],
+            "title": p["titles"][0],
+            "titles": p["titles"],
+            "body": p["body"],
+            "source": old.get("source") or "downloads/insta-ai-blog-2026-12-02.md",
+            "meta": old.get("meta") or "%d자 · 태그 %d개" % (len(p["body"]), len(p["tags"])),
+            "chars": len(p["body"]),
+            "tags": p["tags"],
         })
     if items:
         data.setdefault("sample", {})["items"] = items

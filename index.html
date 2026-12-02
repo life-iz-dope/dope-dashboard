@@ -373,8 +373,8 @@ section{margin:26px 0 8px}
   <div class="inner">
     <div class="tabs" id="tabs">
       <button class="tab on" data-sec="all">전체</button>
-      <button class="tab" data-sec="topics">글감 · 캐러셀</button>
-      <button class="tab" data-sec="drafts">원고 · 발행</button>
+      <button class="tab" data-sec="topics">글감</button>
+      <button class="tab" data-sec="drafts">초안</button>
       <button class="tab" data-sec="commerce">쇼핑 · 할 일</button>
       <button class="tab" data-sec="points">적립 · 루틴</button>
     </div>
@@ -388,7 +388,7 @@ section{margin:26px 0 8px}
 
 <main class="wrap" id="main">
 
-  <!-- 1. 글감 · 캐러셀 -->
+  <!-- 1. 글감 -->
   <section id="sec-topics" data-section="topics">
     <div class="sec-head">
       <h2>① 추천 픽 Top 5</h2>
@@ -406,22 +406,22 @@ section{margin:26px 0 8px}
     <div class="grid g2" id="ideas"></div>
 
     <div class="sec-head" style="margin-top:26px">
-      <h2>인스타 AI 캐러셀 10계정</h2>
+      <h2>③ 인스타 AI 캐러셀 10계정</h2>
       <span class="cnt">캐러셀(카드뉴스)만 올리는 한국어 계정</span>
     </div>
     <div class="grid g3" id="accounts"></div>
+  </section>
 
-    <div class="sec-head" style="margin-top:26px">
-      <h2>블로그 변환 샘플</h2>
+  <!-- 2. 초안 -->
+  <section id="sec-drafts" data-section="drafts">
+    <div class="sec-head" id="sampleHead">
+      <h2>① 인스타 변환 초안</h2>
       <span class="cnt" id="sampleLabel"></span>
     </div>
     <div class="card sample" id="sample"></div>
-  </section>
 
-  <!-- 2. 원고 · 발행 -->
-  <section id="sec-drafts" data-section="drafts">
-    <div class="sec-head">
-      <h2>블로그 원고 · 임시저장 · 발행 대기</h2>
+    <div class="sec-head" style="margin-top:28px">
+      <h2>② 블로그 원고 · 임시저장 · 발행</h2>
       <span class="cnt" id="cntDrafts"></span>
     </div>
     <div class="banner" id="draftsChecked"></div>
@@ -714,7 +714,7 @@ section{margin:26px 0 8px}
 
   function renderSample(){
     var s=DATA.sample, card=$("#sample");
-    if(!s){ if(card) card.remove(); return; }
+    if(!s){ if(card) card.remove(); var sh=$("#sampleHead"); if(sh) sh.remove(); return; }
     var items=((s.items)||[]).map(function(it){
       return '<div class="sample-row">'+
           '<div class="sb"><div class="st"><span class="sbadge">'+esc(it.badge||"초안")+'</span>'+esc(it.title)+'</div>'+

@@ -593,7 +593,7 @@
     "label": "인스타 캐러셀 → 블로그 변환 (12월 2일 · 3편 완성)",
     "source": "인스타 카드뉴스 3편(12/01 수집)을 키워드·1인칭 체화 톤으로 재작성 · 1편 업무용 AI 툴 4개 / 2편 클로드 PDF→마크잇다운 / 3편 오픈소스 AI 비서 Nod",
     "sourceUrl": "https://www.instagram.com/joshproductletter/p/DgZuKm0k7pS/",
-    "factcheck": "Firecrawl 무료 월 1,000크레딧 · Supadata 무료 월 100크레딧 · Wispr Flow 주간 한도·Pro 월 $15 · microsoft/markitdown(MIT, Python 3.10~3.14)·markitdown-mcp 교차 확인. Nod 스펙(Apache 2.0·월 $200 한도·작업당 $5 확인)은 카드 원문 기준이며 공식 페이지 별도 대조는 하지 않았습니다. 자체 측정 수치(%)는 넣지 않았습니다.",
+    "factcheck": "1편 Firecrawl 무료 월 1,000크레딧 · Supadata 무료 월 100크레딧 · Wispr Flow 주간 한도·Pro 월 $15, 2편 microsoft/markitdown(MIT, Python 3.10~3.14)·markitdown-mcp, 3편 Nod는 github.com/n8n-io/nod(Apache-2.0)·blog.n8n.io/meet-nod·nod.n8n.io/docs(월 $200 한도·작업당 $5 확인·설치 약 10분)로 확인. 카드뉴스의 자체 테스트 수치(%)는 공식 문서와 맞지 않아 본문에서 제외했습니다.",
     "titles": [
       "한 번 깔면 매주 쓰는 AI 업무 도구 8개 (무료 범위 정리)",
       "회의록·영상 요약·웹 조사, 이 도구들로 끝냅니다",

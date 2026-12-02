@@ -113,6 +113,64 @@ section{margin:26px 0 8px}
 .copy-btn{border:0;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:11.5px;padding:6px 9px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:.15s}
 .copy-btn:hover{background:#dbe9ff}
 .copy-btn.done{background:var(--good-soft);color:var(--good)}
+.copy-row.tap{cursor:pointer;transition:.15s}
+.copy-row.tap:hover{background:#f3f6fa;border-color:#e3e8ee}
+.copy-row.tap:active{background:#eef2f7}
+.copy-row.tap.done{background:var(--good-soft);border-color:#cdeee1}
+.copy-row .tapnote{font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap;align-self:center}
+.copy-row.tap.done .tapnote{color:var(--good)}
+
+/* 초안 보기 버튼 */
+.viewbtn{display:inline-flex;align-items:center;gap:5px;border:1px solid #cfe2ff;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:750;padding:6px 11px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap}
+.viewbtn:hover{background:#dbe9ff;border-color:#bcd7ff}
+.viewbtn:active{transform:scale(.98)}
+.dact{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:2px 0 1px}
+.bodylen{font-size:11.5px;color:var(--muted);font-weight:650}
+
+/* 카드뉴스 변환 초안 목록 */
+.samples{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sample-row{display:flex;gap:10px;align-items:center;background:#f8f9fb;border:1px solid var(--line-soft);border-radius:12px;padding:11px 12px}
+.sample-row .sb{flex:1;min-width:0}
+.sample-row .st{font-size:13.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+.sample-row .sbadge{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 6px;margin-right:6px}
+.sample-row .sm{font-size:11.8px;color:var(--muted);margin-top:3px}
+
+/* 초안 보기 모달 */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal .backdrop{position:absolute;inset:0;background:rgba(17,24,39,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.modal .sheet{position:relative;z-index:1;background:var(--card);width:min(760px,100%);max-height:min(86vh,900px);max-height:min(86dvh,900px);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px -20px rgba(16,24,40,.45)}
+.modal .mhead{display:flex;gap:10px;align-items:flex-start;padding:16px 18px 12px;border-bottom:1px solid var(--line-soft)}
+.modal .mhead h3{margin:0;font-size:16px;line-height:1.45;letter-spacing:-.02em;flex:1;min-width:0;word-break:keep-all}
+.modal .mclose{border:0;background:#f2f4f7;color:var(--sub);width:32px;height:32px;border-radius:50%;font-size:14px;cursor:pointer;flex:0 0 auto;display:grid;place-items:center}
+.modal .mclose:hover{background:#e8ecf1;color:var(--text)}
+.modal .mmeta{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px 0}
+.modal .mmeta .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.modal .mbody{padding:14px 18px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-size:14.5px;line-height:1.78;color:var(--text);word-break:keep-all;flex:1}
+.modal .mbody p{margin:0 0 13px;white-space:pre-wrap}
+.modal .mbody h1,.modal .mbody h2,.modal .mbody h3,.modal .mbody h4{margin:18px 0 9px;line-height:1.4;letter-spacing:-.02em}
+.modal .mbody h1{font-size:17px}
+.modal .mbody h2{font-size:15.5px}
+.modal .mbody h3{font-size:14.5px;color:var(--sub)}
+.modal .mbody h4{font-size:13.5px;color:var(--muted)}
+.modal .mbody h1:first-child,.modal .mbody h2:first-child,.modal .mbody h3:first-child{margin-top:0}
+.modal .mbody .q{margin:0 0 13px;padding:2px 0 2px 12px;border-left:3px solid var(--accent);color:var(--sub);font-weight:600;white-space:pre-wrap}
+.modal .mbody ul{margin:0 0 13px;padding-left:19px}
+.modal .mbody li{margin:0 0 3px;white-space:pre-wrap}
+.modal .mbody .hr{height:1px;background:var(--line);margin:16px 0}
+.modal .mbody strong{font-weight:750;color:var(--text)}
+.modal .mbody code{background:#f2f4f7;border-radius:5px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.modal .mbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.modal .mbody table{width:100%;border-collapse:collapse;margin:4px 0 15px;font-size:12.8px;line-height:1.55}
+.modal .mbody th,.modal .mbody td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;white-space:normal}
+.modal .mbody th{background:#f8f9fb;font-weight:750}
+.modal .mtitles{background:#f8f9fb;border:1px solid var(--line-soft);border-radius:12px;padding:11px 13px;margin:0 0 16px}
+.modal .mtitles .lbl{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.03em;margin-bottom:4px}
+.modal .mtitles ol{margin:0;padding-left:18px}
+.modal .mtitles li{font-size:13px;line-height:1.6;margin:2px 0;color:var(--text)}
+.modal .mfoot{display:flex;gap:8px;align-items:center;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line-soft);background:#fbfcfd}
+.modal .mfoot .hintm{font-size:11.5px;color:var(--muted);margin-left:2px}
+.modal .mfoot .btn:last-child{margin-left:auto}
 
 /* accounts */
 .acc{padding:15px 16px;display:flex;flex-direction:column;gap:7px}
@@ -211,7 +269,7 @@ section{margin:26px 0 8px}
   .footer{margin-bottom:0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 }
 .empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#191f28;color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;z-index:99;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#191f28;color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;z-index:300;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .banner{margin:14px 0 0;background:#fff;border:1px solid #f3d9b5;color:#8a5a00;background:#fff8ec;border-radius:12px;padding:11px 13px;font-size:12.5px}
 
@@ -277,6 +335,17 @@ section{margin:26px 0 8px}
   .sec-head .hint{display:none}
   .copy-row{flex-wrap:wrap}
   .copy-btn{width:100%}
+  .copy-row .tapnote{display:none}
+  .modal{align-items:stretch;justify-content:stretch}
+  .modal .sheet{width:100%;height:100%;max-height:100%;max-height:100dvh;border-radius:0}
+  .modal .mhead{padding:calc(13px + env(safe-area-inset-top,0px)) 15px 11px}
+  .modal .mhead h3{font-size:15.5px}
+  .modal .mmeta{padding:9px 15px 0}
+  .modal .mbody{padding:13px 15px 22px;font-size:15px;line-height:1.8}
+  .modal .mfoot{padding:9px 15px calc(9px + env(safe-area-inset-bottom,0px))}
+  .modal .mfoot .hintm{display:none}
+  .sample-row{flex-wrap:wrap}
+  .sample-row .viewbtn{width:100%;justify-content:center}
 }
 </style>
 </head>
@@ -324,7 +393,7 @@ section{margin:26px 0 8px}
     <div class="sec-head">
       <h2>① 추천 픽 Top 5</h2>
       <span class="cnt" id="cntTopics"></span>
-      <span class="hint">제목 누르면 복사</span>
+      <span class="hint">제목 줄 누르면 복사</span>
     </div>
     <div class="grid" id="topics"></div>
 
@@ -401,71 +470,23 @@ section{margin:26px 0 8px}
 
 <div class="toast" id="toast">복사했어요</div>
 
-<template id="sampleBodyTpl">안녕하세요 김도프입니다.
+<div class="modal" id="draftModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="backdrop" data-modal-close></div>
+  <div class="sheet" role="document">
+    <div class="mhead">
+      <h3 id="mTitle">초안</h3>
+      <button class="mclose" type="button" data-modal-close aria-label="닫기">✕</button>
+    </div>
+    <div class="mmeta" id="mMeta"></div>
+    <div class="mbody" id="mBody"></div>
+    <div class="mfoot">
+      <button class="btn small" id="mCopy" type="button">본문 복사</button>
+      <span class="hintm">배경을 눌러도 닫힙니다</span>
+      <button class="btn small" type="button" data-modal-close>닫기</button>
+    </div>
+  </div>
+</div>
 
-AI 도구는 깔아만 두고
-안 쓰는 게 문제죠.
-
-지난주 @joshproductletter
-계정이 "화려한 데모 말고
-매주 손이 가는 도구 8개"로
-정리한 걸 보고
-무료 범위만 다시 봤습니다.
-
-> 결론부터
-> 회의록·요약·조사는 무료로
-> 결제는 한 군데면 됩니다
-
-**1. 회의·받아쓰기**
-Wispr Flow는 말하면 글이 되고
-회의 기록도 같이 남깁니다.
-무료는 주간 한도가 있어요.
-맥·윈도 2,000단어,
-아이폰 550단어입니다.
-무제한은 Pro 월 15달러.
-
-**2. 영상 요약**
-영상 링크를 대본으로 바꾸는
-Supadata는 무료로
-월 100회까지 됩니다.
-유튜브·틱톡·릴스 다 돼요.
-
-**3. 웹 조사**
-Firecrawl은 페이지를 긁어
-AI가 읽기 좋은 글로 바꿉니다.
-무료는 월 1,000쪽,
-카드 등록도 없습니다.
-
-**4. 그림 정리**
-Excalidraw는 화이트보드에
-AI가 그림을 그려 주고
-손으로 끌어 고칠 수 있습니다.
-
-| 도구 | 무료 범위 |
-|---|---|
-| Wispr Flow | 주 2,000단어 |
-| Supadata | 월 100회 |
-| Firecrawl | 월 1,000쪽 |
-| Excalidraw | 무료 |
-
-> 결국 도구보다
-> 남는 시간이 수익입니다
-
-카드에는 무료 스킬 3개도
-있었는데, 공개 파일을
-직접 돌려 봤다는 설명이라
-저는 설치 전에 출처부터
-확인하는 걸 권합니다.
-
-받아쓰기·영상·조사
-세 칸만 채워도
-하루 서너 시간이 남습니다.
-
-#AI업무도구 #AI자동화
-#WisprFlow #Firecrawl
-#Supadata #회의록정리
-#업무자동화 #무료툴
-#김도프 #수익기록</template>
 
 <script>
 (function(){
@@ -503,10 +524,121 @@ AI가 그림을 그려 주고
       document.body.removeChild(ta);
     }
   }
-  function copyBtn(text, label){
+  function copyRow(text, note){
     var id = "c" + (++copySeq);
     COPY[id] = text;
-    return '<button class="copy-btn" data-copy="'+id+'">'+esc(label||"복사")+'</button>';
+    return '<div class="copy-row tap" data-copy="'+id+'" role="button" tabindex="0" title="누르면 복사">'+
+      '<div class="txt">'+esc(text)+'</div><span class="tapnote">'+(note||"복사")+'</span></div>';
+  }
+
+  // ---------- 초안 전문 보기 (모달) ----------
+  var VIEW = {};
+
+  function mdInline(s){
+    var t=esc(s);
+    t=t.replace(/`([^`\n]+)`/g,"<code>$1</code>");
+    t=t.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
+    t=t.replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    t=t.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+    return t;
+  }
+  function mdTable(rows){
+    var cells=function(l){ return l.replace(/^\s*\|/,"").replace(/\|\s*$/,"").split("|").map(function(c){ return c.trim(); }); };
+    var head=cells(rows[0]), body=rows.slice(1);
+    if(body.length && body[0].replace(/[\s|:-]/g,"")==="") body=body.slice(1);
+    return '<table><thead><tr>'+head.map(function(c){ return '<th>'+mdInline(c)+'</th>'; }).join("")+'</tr></thead><tbody>'+
+      body.map(function(r){ return '<tr>'+cells(r).map(function(c){ return '<td>'+mdInline(c)+'</td>'; }).join("")+'</tr>'; }).join("")+
+      '</tbody></table>';
+  }
+  function mdToHtml(src){
+    var lines=String(src||"").replace(/\r\n/g,"\n").split("\n");
+    var out=[], para=[], i=0;
+    function flush(){ if(para.length){ out.push("<p>"+mdInline(para.join("\n"))+"</p>"); para=[]; } }
+    while(i<lines.length){
+      var ln=lines[i];
+      if(/^\s*$/.test(ln)){ flush(); i++; continue; }
+      var h=ln.match(/^(#{1,4})\s+(.*)$/);
+      if(h){ flush(); var lv=Math.min(h[1].length,4); out.push("<h"+lv+">"+mdInline(h[2])+"</h"+lv+">"); i++; continue; }
+      if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(ln)){ flush(); out.push('<div class="hr"></div>'); i++; continue; }
+      if(/^\s*>/.test(ln)){
+        flush(); var q=[];
+        while(i<lines.length && /^\s*>/.test(lines[i])){ q.push(lines[i].replace(/^\s*>\s?/,"")); i++; }
+        out.push('<div class="q">'+mdInline(q.join("\n"))+'</div>'); continue;
+      }
+      if(/^\s*\|/.test(ln)){
+        flush(); var rows=[];
+        while(i<lines.length && /^\s*\|/.test(lines[i])){ rows.push(lines[i].trim()); i++; }
+        out.push(mdTable(rows)); continue;
+      }
+      if(/^\s*[-*]\s+/.test(ln)){
+        flush(); var items=[];
+        while(i<lines.length){
+          if(/^\s*[-*]\s+/.test(lines[i])){ items.push(lines[i].replace(/^\s*[-*]\s+/,"")); i++; }
+          else if(/^\s{2,}\S/.test(lines[i]) && items.length){ items[items.length-1]+=" "+lines[i].trim(); i++; }
+          else break;
+        }
+        out.push('<ul>'+items.map(function(t){ return '<li>'+mdInline(t)+'</li>'; }).join("")+'</ul>'); continue;
+      }
+      para.push(ln); i++;
+    }
+    flush();
+    return out.join("");
+  }
+
+  function regView(o){
+    if(!o || !o.id || !o.body) return;
+    VIEW[o.id]={ title:o.title||"초안", cat:o.cat||"", date:o.date||"", source:o.bodySource||o.source||"", body:o.body, titles:o.titles||[] };
+  }
+  function collectViews(){
+    VIEW={};
+    var d=DATA.drafts||{};
+    [].concat(d.naver||[], d.published||[], d.files||[]).forEach(regView);
+    ((DATA.sample||{}).items||[]).forEach(regView);
+  }
+
+  var scrollPos=0, modalOpen=false, modalReturn=null;
+  function lockScroll(on){
+    if(on){
+      scrollPos=window.scrollY||window.pageYOffset||0;
+      document.body.style.position="fixed";
+      document.body.style.top=(-scrollPos)+"px";
+      document.body.style.left="0"; document.body.style.right="0"; document.body.style.width="100%";
+    } else {
+      document.body.style.position=""; document.body.style.top="";
+      document.body.style.left=""; document.body.style.right=""; document.body.style.width="";
+      window.scrollTo(0, scrollPos);
+    }
+  }
+  function openDraft(id){
+    var d=VIEW[id]; if(!d) return;
+    modalReturn=document.activeElement;
+    $("#mTitle").textContent=d.title;
+    var meta=[];
+    if(d.cat) meta.push('<span class="chip">'+esc(d.cat)+'</span>');
+    if(d.date) meta.push('<span class="chip">'+esc(d.date)+'</span>');
+    if(d.source) meta.push('<span class="chip" title="'+esc(d.source)+'">📄 '+esc(String(d.source).replace(/^downloads\//,""))+'</span>');
+    meta.push('<span class="chip">전문 '+String(d.body).length.toLocaleString()+'자</span>');
+    $("#mMeta").innerHTML=meta.join("");
+    var html="";
+    if(d.titles && d.titles.length){
+      html+='<div class="mtitles"><div class="lbl">제목안 '+d.titles.length+'</div><ol>'+
+        d.titles.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ol></div>';
+    }
+    html+=mdToHtml(d.body);
+    $("#mBody").innerHTML=html;
+    $("#mBody").scrollTop=0;
+    var cid="m:"+id; COPY[cid]=d.body;
+    var mb=$("#mCopy"); mb.setAttribute("data-copy", cid); mb.textContent="본문 복사"; mb.classList.remove("done");
+    $("#draftModal").classList.add("open");
+    if(!modalOpen){ lockScroll(true); modalOpen=true; }
+    setTimeout(function(){ try{ $("#draftModal .mclose").focus({preventScroll:true}); }catch(e){} },30);
+  }
+  function closeDraft(){
+    if(!modalOpen) return;
+    $("#draftModal").classList.remove("open");
+    $("#mBody").innerHTML="";
+    lockScroll(false); modalOpen=false;
+    if(modalReturn && modalReturn.focus){ try{ modalReturn.focus({preventScroll:true}); }catch(e){} }
   }
 
   // ---------- render ----------
@@ -530,7 +662,7 @@ AI가 그림을 그려 주고
     var box=$("#topics");
     box.innerHTML = DATA.topics.map(function(t){
       var titles = t.titles.map(function(x){
-        return '<div class="copy-row"><div class="txt">'+esc(x)+'</div>'+copyBtn(x)+'</div>';
+        return copyRow(x, "복사");
       }).join("");
       return '<article class="card topic searchable" data-sec="topics">'+
         '<div class="head"><span class="rank">'+t.rank+'</span><span class="tag">'+esc(t.tag)+'</span></div>'+
@@ -582,32 +714,25 @@ AI가 그림을 그려 주고
 
   function renderSample(){
     var s=DATA.sample, card=$("#sample");
-    var body=$("#sampleBodyTpl").innerHTML.replace(/^\n+|\n+$/g,"");
-    var sid="sample-body"; COPY[sid]=body;
-
-    var titles = s.titles.map(function(t){
-      return '<div class="copy-row"><div class="txt">'+esc(t)+'</div>'+copyBtn(t)+'</div>';
+    if(!s){ if(card) card.remove(); return; }
+    var items=((s.items)||[]).map(function(it){
+      return '<div class="sample-row">'+
+          '<div class="sb"><div class="st"><span class="sbadge">'+esc(it.badge||"초안")+'</span>'+esc(it.title)+'</div>'+
+          '<div class="sm">'+esc(it.meta||"")+'</div></div>'+
+          (it.body ? '<button class="viewbtn" type="button" data-view="'+esc(it.id)+'">📄 초안 보기</button>' : '')+
+        '</div>';
     }).join("");
 
     card.innerHTML =
       '<div class="srow">'+
         '<a class="shoplink" href="'+esc(s.sourceUrl)+'" target="_blank" rel="noopener">원본 카드뉴스 ↗</a>'+
-        s.chips.map(function(c){ return '<span class="chip">'+esc(c.k)+' · '+esc(c.v)+'</span>'; }).join("")+
+        (s.chips||[]).map(function(c){ return '<span class="chip">'+esc(c.k)+' · '+esc(c.v)+'</span>'; }).join("")+
       '</div>'+
       '<p class="note" style="margin-top:0">'+esc(s.source)+'</p>'+
       '<p class="note">검증: '+esc(s.factcheck)+'</p>'+
-      '<div class="titles" style="margin-top:10px">'+titles+'</div>'+
-      '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">'+
-        '<button class="btn primary" id="toggleBody">전문 보기</button>'+
-        '<button class="btn" data-copy="'+sid+'">본문 전체 복사</button>'+
-      '</div>'+
-      '<div class="draftbox faded" id="draftBody" style="margin-top:12px">'+esc(body)+'</div>'+
-      '<p class="note" style="color:var(--accent);font-weight:600">다음 단계: '+esc(s.next)+'</p>';
+      '<div class="samples">'+items+'</div>'+
+      '<p class="note" style="color:var(--accent);font-weight:600;margin-top:13px">다음 단계: '+esc(s.next)+'</p>';
 
-    $("#toggleBody").addEventListener("click", function(){
-      var b=$("#draftBody"); b.classList.toggle("open"); b.classList.toggle("faded", !b.classList.contains("open"));
-      this.textContent = b.classList.contains("open") ? "접기" : "전문 보기";
-    });
     $("#sampleLabel").textContent = s.label;
   }
 
@@ -646,6 +771,8 @@ AI가 그림을 그려 주고
       '<div class="dhead"><div class="dtitle">'+esc(d.title)+'</div>'+
         '<span class="pill '+cur.pill+'" data-role="dpill">'+cur.label+'</span></div>'+
       '<div class="meta"><span class="chip">'+esc(d.cat)+'</span><span class="chip">'+esc(d.date)+'</span>'+link+'</div>'+
+      (d.body ? '<div class="dact"><button class="viewbtn" type="button" data-view="'+esc(d.id)+'">📄 초안 보기</button>'+
+        '<span class="bodylen">전문 '+String(d.body).length.toLocaleString()+'자</span></div>' : '')+
       '<div class="note">'+esc(d.note)+'</div>'+
       '<div class="nextstep">'+esc(d.todo)+'</div>'+
       '<div class="stbar">'+
@@ -768,11 +895,33 @@ AI가 그림을 그려 주고
 
   // ---------- interactions ----------
   function bindCopy(){
-    document.addEventListener("click", function(e){
+    function hit(e){
       var b=e.target.closest("[data-copy]");
       if(!b) return;
       var id=b.getAttribute("data-copy");
       copyText(COPY[id]||"", b);
+      if(b.classList.contains("tap")){
+        b.classList.add("done");
+        var n=b.querySelector(".tapnote"); if(n) n.textContent="복사됨";
+        setTimeout(function(){ b.classList.remove("done"); if(n) n.textContent="복사"; },1400);
+      }
+    }
+    document.addEventListener("click", hit);
+    document.addEventListener("keydown", function(e){
+      if((e.key===" "||e.key==="Enter") && e.target.classList && e.target.classList.contains("tap") && e.target.hasAttribute("data-copy")){
+        e.preventDefault(); hit(e);
+      }
+    });
+  }
+
+  function bindDraftModal(){
+    document.addEventListener("click", function(e){
+      var v=e.target.closest("[data-view]");
+      if(v){ e.preventDefault(); openDraft(v.getAttribute("data-view")); return; }
+      if(e.target.closest("[data-modal-close]")){ e.preventDefault(); closeDraft(); }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key==="Escape" && modalOpen){ closeDraft(); }
     });
   }
   function bindTabs(){
@@ -893,6 +1042,7 @@ AI가 그림을 그려 주고
   }
 
   function render(){
+    collectViews();
     renderHeader();
     renderTopics();
     renderIdeas();
@@ -907,7 +1057,7 @@ AI가 그림을 그려 주고
   function boot(data){
     DATA=data;
     render();
-    bindCopy(); bindTabs(); bindSearch(); bindTodos(); bindFilters(); bindDraftCheck();
+    bindCopy(); bindTabs(); bindSearch(); bindTodos(); bindFilters(); bindDraftCheck(); bindDraftModal();
     if(location.protocol==="file:" && !window.__DASH_DATA__){
       $("#loadWarn").innerHTML='<div class="banner">이 파일을 직접 열면 <code>data.json</code>을 못 읽어 일부가 비어 보일 수 있어요. 배포 주소(GitHub Pages)로 열면 항상 최신 데이터로 뜹니다.</div>';
     }

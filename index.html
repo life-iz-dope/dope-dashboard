@@ -426,7 +426,7 @@ section{margin:26px 0 8px}
     <div class="fchips" id="draftJump">
       <button class="fchip" type="button" data-jump="sampleHead">① 인스타 변환</button>
       <button class="fchip" type="button" data-jump="draftBlogHead">② 블로그 원고</button>
-      <button class="fchip" type="button" data-jump="draftCpaHead">③ 쇼핑 커넥트 CPA 22편</button>
+      <button class="fchip" type="button" data-jump="draftCpaHead">③ 쇼핑 커넥트 CPA 21편</button>
     </div>
     <div class="sec-head jumpanchor" id="sampleHead">
       <h2>① 인스타 변환 초안</h2>
@@ -608,7 +608,7 @@ section{margin:26px 0 8px}
 
   function regView(o){
     if(!o || !o.id || !o.body) return;
-    VIEW[o.id]={ title:o.title||"초안", cat:o.cat||"", date:o.date||"", source:o.bodySource||o.source||"", body:o.body, titles:o.titles||[], tags:o.tags||[], cpaId:o.cpaId||"", disclosure:o.disclosure||"", product:o.product||"" };
+    VIEW[o.id]={ title:o.title||"초안", cat:o.cat||"", date:o.date||"", source:o.bodySource||o.source||"", body:o.body, titles:o.titles||[], tags:o.tags||[], cpaId:o.cpaId||"", cpaIds:o.cpaIds||(o.cpaId?[o.cpaId]:[]), disclosure:o.disclosure||"", product:o.product||"" };
   }
   function collectViews(){
     VIEW={};
@@ -637,7 +637,7 @@ section{margin:26px 0 8px}
     var meta=[];
     if(d.cat) meta.push('<span class="chip">'+esc(d.cat)+'</span>');
     if(d.date) meta.push('<span class="chip">'+esc(d.date)+'</span>');
-    if(d.cpaId) meta.push('<span class="chip">🔗 상품 ID '+esc(d.cpaId)+'</span>');
+    (d.cpaIds||[]).forEach(function(id,i){ meta.push('<span class="chip">🔗 상품 ID'+(i?' '+(i+1):'')+' '+esc(id)+'</span>'); });
     if(d.source) meta.push('<span class="chip" title="'+esc(d.source)+'">📄 '+esc(String(d.source).replace(/^downloads\//,""))+'</span>');
     meta.push('<span class="chip">전문 '+String(d.body).length.toLocaleString()+'자</span>');
     $("#mMeta").innerHTML=meta.join("");
@@ -653,8 +653,8 @@ section{margin:26px 0 8px}
     }
     if(d.cpaId || d.disclosure){
       html+='<div class="mtitles" style="margin:10px 0 0"><div class="lbl">발행 준비물</div>';
-      if(d.cpaId) html+=copyRow("브랜드 커넥트 상품 ID "+d.cpaId, "ID 복사", d.cpaId);
-      if(d.disclosure) html+=copyRow(d.disclosure, "문구 복사");
+      (d.cpaIds||[]).forEach(function(id,i){ html+=copyRow("브랜드 커넥트 상품 ID"+(i?' '+(i+1):'')+" "+id, "ID 복사", id); });
+      if(d.disclosure) html+=copyRow(d.disclosure, "스티커 문구 복사");
       html+='</div>';
     }
     $("#mBody").innerHTML=html;
@@ -830,7 +830,7 @@ section{margin:26px 0 8px}
       '<div class="prod">'+esc(d.product||"")+'</div>'+
       '<div class="meta"><span class="chip">'+esc(d.cat)+'</span><span class="chip">태그 '+n+'개</span></div>'+
       (d.body ? '<div class="dact"><button class="viewbtn" type="button" data-view="'+esc(d.id)+'">📄 초안 보기</button>'+
-        '<span class="bodylen">'+String(d.body).length.toLocaleString()+'자 · '+esc(d.cpaId||"")+'</span></div>' : '')+
+        '<span class="bodylen">'+String(d.body).length.toLocaleString()+'자 · '+esc((d.cpaIds&&d.cpaIds.length>1)?(d.cpaIds[0]+" 외 "+(d.cpaIds.length-1)):(d.cpaId||""))+'</span></div>' : '')+
       '<div class="stbar">'+
         ['draft','fix','done'].map(function(k){
           return '<button class="stbtn'+(st.s===k?" on":"")+'" data-st="'+k+'" data-for="'+esc(d.id)+'">'+ST[k].label+'</button>';

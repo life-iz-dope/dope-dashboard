@@ -28,9 +28,8 @@ CAT_BY_NO = {
     13: "녹음기", 14: "녹음기",
     15: "태블릿", 16: "태블릿", 17: "태블릿",
     18: "모니터",
-    19: "로봇청소기",
+    19: "로봇청소기 비교",
     20: "빔프로젝터", 21: "빔프로젝터",
-    22: "로봇청소기",
 }
 
 
@@ -56,7 +55,10 @@ def parse(md_name):
         tm = re.search(r"### 제목\n+(.*?)\n+### 본문", seg_body, re.S)
         bm = re.search(r"### 본문\n+(.*?)\n+### 발행용 태그", seg_body, re.S)
         gm = re.search(r"### 발행용 태그[^\n]*\n+(.*?)\n+### CPA 링크", seg_body, re.S)
-        im = re.search(r"ID:\s*(/[0-9]+)", seg_body)
+        ids = []
+        for cid in re.findall(r"ID:\s*(/[0-9]+)", seg_body):
+            if cid not in ids:
+                ids.append(cid)
         dm = re.search(r"### CPA 링크[^\n]*\n(.*?)(?:\n### |\Z)", seg_body, re.S)
 
         if not (tm and bm):
@@ -64,11 +66,15 @@ def parse(md_name):
             continue
         if not gm:
             warn("%d번(%s) 발행용 태그를 못 찾았습니다" % (no, product))
-        if not im:
+        if not ids:
             warn("%d번(%s) 브랜드 커넥트 ID를 못 찾았습니다" % (no, product))
 
         title = tm.group(1).strip().replace("\n", " ")
         body = bm.group(1).strip()
+        if body.count("링크 삽입 위치") != 2:
+            warn("%d번(%s) 본문 링크 삽입 위치가 2곳이 아닙니다" % (no, product))
+        if not (1000 <= len(body) <= 1400):
+            warn("%d번(%s) 본문 분량이 1,000~1,400자를 벗어났습니다 (%s자)" % (no, product, format(len(body), ",")))
         tags = []
         if gm:
             tags = [t.strip() for t in gm.group(1).split(",") if t.strip()]
@@ -79,28 +85,34 @@ def parse(md_name):
         if dm:
             for line in dm.group(1).splitlines():
                 line = line.strip()
-                if line and not line.startswith("["):
-                    disclosure = line
-                    break
+                if not line or line.startswith("[") or set(line) <= set("-—"):
+                    continue
+                disclosure = line
+                break
 
         cat = CAT_BY_NO.get(no, "쇼핑 커넥트")
-        cpa_id = im.group(1) if im else ""
+        cpa_id = ids[0] if ids else ""
+        link_slots = body.count("링크 삽입 위치")
+        if len(ids) > 1:
+            todo = "링크 ① %s · ② %s 치환 → 최상단 공정위 스티커 → 발행" % (ids[0], ids[1])
+        else:
+            todo = "링크 ①·②에 %s 치환 → 최상단 공정위 스티커 → 발행" % (cpa_id or "상품 ID")
         items.append({
             "id": "cpa%02d" % no,
             "no": no,
             "product": product,
             "title": title,
             "cat": cat,
-            "date": "12/02",
+            "date": "12/04",
             "status": "임시저장",
-            "note": "%s · 본문 %s자 · 태그 %d개" % (cat, format(len(body), ","), len(tags)),
-            "todo": ("브랜드 커넥트 링크(ID %s) 삽입 → 공정위 문구 → 발행" % cpa_id) if cpa_id
-                    else "브랜드 커넥트 링크 삽입 → 발행",
+            "note": "%s · 본문 %s자 · 태그 %d개 · 링크 %d곳" % (cat, format(len(body), ","), len(tags), link_slots),
+            "todo": todo,
             "body": body,
             "bodySource": "downloads/" + md_name,
             "chars": len(body),
             "tags": tags,
             "cpaId": cpa_id,
+            "cpaIds": ids,
             "disclosure": disclosure,
         })
     return items
@@ -115,18 +127,17 @@ def main():
     data = json.load(open(DATA, encoding="utf-8"))
     drafts = data.setdefault("drafts", {})
     old = {d.get("id"): d for d in drafts.get("cpa", [])}
-    # 사람이 직접 고친 note/todo/status 문구는 유지 (본문·태그·ID는 md 기준으로 갱신)
+    # 상태(임시저장/수정필요/발행완료)만 유지하고, 본문·태그·ID·안내 문구는 md 기준으로 새로 쓴다.
     for it in items:
         prev = old.get(it["id"])
-        if prev:
-            for k in ("note", "todo", "status"):
-                if prev.get(k):
-                    it[k] = prev[k]
+        if prev and prev.get("status"):
+            it["status"] = prev["status"]
     drafts["cpa"] = items
-    drafts["cpaLabel"] = "쇼핑 커넥트 CPA 초안 · %d편 (12/02 작성)" % len(items)
+    drafts["cpaLabel"] = "쇼핑 커넥트 CPA 초안 · %d편 (12/04 구어체 재작성)" % len(items)
     drafts["cpaNote"] = (
-        "VOC·키워드 기준으로 써 둔 초안입니다. 각 편 `📄 초안 보기`에서 본문과 발행용 태그 10개, "
-        "브랜드 커넥트 상품 ID, 공정위 문구를 그대로 복사할 수 있습니다."
+        "본문 1,000~1,400자·한 줄 12~20자 모바일 호흡으로 다시 쓴 21편입니다(로봇청소기 2종은 비교 1편). "
+        "각 편 `📄 초안 보기`에서 본문과 발행용 태그 10개, 본문 링크 삽입 위치 ①·②의 브랜드 커넥트 ID를 복사할 수 있습니다. "
+        "공정위 문구는 본문에 넣지 않았으니 발행 시 최상단 스티커로 넣으세요."
     )
 
     with open(DATA, "w", encoding="utf-8") as f:

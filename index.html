@@ -574,7 +574,7 @@ section{margin:26px 0 8px}
   function mdToHtml(src){
     var lines=String(src||"").replace(/\r\n/g,"\n").split("\n");
     var out=[], para=[], i=0;
-    function flush(){ if(para.length){ out.push("<p>"+mdInline(para.join("\n"))+"</p>"); para=[]; } }
+    function flush(){ if(para.length){ out.push("<p>"+mdInline(para.join("\n")).replace(/\n/g,"<br>")+"</p>"); para=[]; } }
     while(i<lines.length){
       var ln=lines[i];
       if(/^\s*$/.test(ln)){ flush(); i++; continue; }
@@ -584,7 +584,7 @@ section{margin:26px 0 8px}
       if(/^\s*>/.test(ln)){
         flush(); var q=[];
         while(i<lines.length && /^\s*>/.test(lines[i])){ q.push(lines[i].replace(/^\s*>\s?/,"")); i++; }
-        out.push('<div class="q">'+mdInline(q.join("\n"))+'</div>'); continue;
+        out.push('<div class="q">'+mdInline(q.join("\n")).replace(/\n/g,"<br>")+'</div>'); continue;
       }
       if(/^\s*\|/.test(ln)){
         flush(); var rows=[];

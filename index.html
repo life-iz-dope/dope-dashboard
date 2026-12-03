@@ -217,6 +217,8 @@ section{margin:26px 0 8px}
 .draft .meta .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .cpa-note{margin:0 0 12px;background:#f4f8ff;border:1px solid #dbe9ff;color:#2b5f9e;border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.6}
 .cpa-note b{color:#1d4f8c}
+#draftJump{margin:0 0 6px}
+.jumpanchor{scroll-margin-top:74px}
 
 /* commerce */
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
@@ -421,13 +423,18 @@ section{margin:26px 0 8px}
 
   <!-- 2. 초안 -->
   <section id="sec-drafts" data-section="drafts">
-    <div class="sec-head" id="sampleHead">
+    <div class="fchips" id="draftJump">
+      <button class="fchip" type="button" data-jump="sampleHead">① 인스타 변환</button>
+      <button class="fchip" type="button" data-jump="draftBlogHead">② 블로그 원고</button>
+      <button class="fchip" type="button" data-jump="draftCpaHead">③ 쇼핑 커넥트 CPA 22편</button>
+    </div>
+    <div class="sec-head jumpanchor" id="sampleHead">
       <h2>① 인스타 변환 초안</h2>
       <span class="cnt" id="sampleLabel"></span>
     </div>
     <div class="card sample" id="sample"></div>
 
-    <div class="sec-head" style="margin-top:28px">
+    <div class="sec-head jumpanchor" id="draftBlogHead" style="margin-top:28px">
       <h2>② 블로그 원고 · 임시저장 · 발행</h2>
       <span class="cnt" id="cntDrafts"></span>
     </div>
@@ -441,7 +448,7 @@ section{margin:26px 0 8px}
     <div class="sec-head" style="margin:20px 0 10px"><span class="cnt" id="filesLabel"></span></div>
     <div class="grid g2" id="draftsFiles"></div>
 
-    <div class="sec-head" style="margin-top:30px">
+    <div class="sec-head jumpanchor" id="draftCpaHead" style="margin-top:30px">
       <h2 id="cpaHead">③ 쇼핑 커넥트 CPA 초안</h2>
       <span class="cnt" id="cpaLabel"></span>
     </div>
@@ -976,6 +983,14 @@ section{margin:26px 0 8px}
       if(e.key==="Escape" && modalOpen){ closeDraft(); }
     });
   }
+  function bindDraftJump(){
+    document.addEventListener("click", function(e){
+      var j=e.target.closest("[data-jump]");
+      if(!j) return;
+      var t=document.getElementById(j.getAttribute("data-jump"));
+      if(t) t.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  }
   function bindTabs(){
     $$("#tabs .tab").forEach(function(t){
       t.addEventListener("click", function(){
@@ -1109,7 +1124,7 @@ section{margin:26px 0 8px}
   function boot(data){
     DATA=data;
     render();
-    bindCopy(); bindTabs(); bindSearch(); bindTodos(); bindFilters(); bindDraftCheck(); bindDraftModal();
+    bindCopy(); bindTabs(); bindSearch(); bindTodos(); bindFilters(); bindDraftCheck(); bindDraftModal(); bindDraftJump();
     if(location.protocol==="file:" && !window.__DASH_DATA__){
       $("#loadWarn").innerHTML='<div class="banner">이 파일을 직접 열면 <code>data.json</code>을 못 읽어 일부가 비어 보일 수 있어요. 배포 주소(GitHub Pages)로 열면 항상 최신 데이터로 뜹니다.</div>';
     }

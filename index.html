@@ -211,6 +211,13 @@ section{margin:26px 0 8px}
 .draft .note{font-size:12.8px;color:var(--sub)}
 .draft .nextstep{font-size:12.5px;color:var(--accent);background:var(--accent-soft);border-radius:9px;padding:8px 10px;font-weight:600}
 
+/* 쇼핑 커넥트 CPA 초안 */
+.draft .cno{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:8px;background:#191f28;color:#fff;font-size:11.5px;font-weight:800;margin-right:7px;vertical-align:1px;letter-spacing:0}
+.draft .prod{font-size:12.3px;color:var(--muted);line-height:1.5;margin:-1px 0 1px}
+.draft .meta .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cpa-note{margin:0 0 12px;background:#f4f8ff;border:1px solid #dbe9ff;color:#2b5f9e;border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.6}
+.cpa-note b{color:#1d4f8c}
+
 /* commerce */
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .kpi{border-radius:14px;padding:14px;background:#fbfcfd;border:1px solid var(--line-soft)}
@@ -433,6 +440,13 @@ section{margin:26px 0 8px}
     <div class="grid g2" id="draftsPublished"></div>
     <div class="sec-head" style="margin:20px 0 10px"><span class="cnt" id="filesLabel"></span></div>
     <div class="grid g2" id="draftsFiles"></div>
+
+    <div class="sec-head" style="margin-top:30px">
+      <h2 id="cpaHead">③ 쇼핑 커넥트 CPA 초안</h2>
+      <span class="cnt" id="cpaLabel"></span>
+    </div>
+    <div class="cpa-note" id="cpaNote"></div>
+    <div class="grid g2" id="draftsCpa"></div>
   </section>
 
   <!-- 3. 쇼핑 · 할 일 -->
@@ -524,9 +538,9 @@ section{margin:26px 0 8px}
       document.body.removeChild(ta);
     }
   }
-  function copyRow(text, note){
+  function copyRow(text, note, raw){
     var id = "c" + (++copySeq);
-    COPY[id] = text;
+    COPY[id] = (raw==null ? text : raw);
     return '<div class="copy-row tap" data-copy="'+id+'" role="button" tabindex="0" title="누르면 복사">'+
       '<div class="txt">'+esc(text)+'</div><span class="tapnote">'+(note||"복사")+'</span></div>';
   }
@@ -587,12 +601,12 @@ section{margin:26px 0 8px}
 
   function regView(o){
     if(!o || !o.id || !o.body) return;
-    VIEW[o.id]={ title:o.title||"초안", cat:o.cat||"", date:o.date||"", source:o.bodySource||o.source||"", body:o.body, titles:o.titles||[], tags:o.tags||[] };
+    VIEW[o.id]={ title:o.title||"초안", cat:o.cat||"", date:o.date||"", source:o.bodySource||o.source||"", body:o.body, titles:o.titles||[], tags:o.tags||[], cpaId:o.cpaId||"", disclosure:o.disclosure||"", product:o.product||"" };
   }
   function collectViews(){
     VIEW={};
     var d=DATA.drafts||{};
-    [].concat(d.naver||[], d.published||[], d.files||[]).forEach(regView);
+    [].concat(d.naver||[], d.published||[], d.files||[], d.cpa||[]).forEach(regView);
     ((DATA.sample||{}).items||[]).forEach(regView);
   }
 
@@ -616,6 +630,7 @@ section{margin:26px 0 8px}
     var meta=[];
     if(d.cat) meta.push('<span class="chip">'+esc(d.cat)+'</span>');
     if(d.date) meta.push('<span class="chip">'+esc(d.date)+'</span>');
+    if(d.cpaId) meta.push('<span class="chip">🔗 상품 ID '+esc(d.cpaId)+'</span>');
     if(d.source) meta.push('<span class="chip" title="'+esc(d.source)+'">📄 '+esc(String(d.source).replace(/^downloads\//,""))+'</span>');
     meta.push('<span class="chip">전문 '+String(d.body).length.toLocaleString()+'자</span>');
     $("#mMeta").innerHTML=meta.join("");
@@ -628,6 +643,12 @@ section{margin:26px 0 8px}
     if(d.tags && d.tags.length){
       html+='<div class="mtitles" style="margin:16px 0 0"><div class="lbl">발행용 태그 '+d.tags.length+'개 (본문 제외 · 발행 창 입력용)</div>'+
         copyRow(d.tags.join(", "), "태그 복사")+'</div>';
+    }
+    if(d.cpaId || d.disclosure){
+      html+='<div class="mtitles" style="margin:10px 0 0"><div class="lbl">발행 준비물</div>';
+      if(d.cpaId) html+=copyRow("브랜드 커넥트 상품 ID "+d.cpaId, "ID 복사", d.cpaId);
+      if(d.disclosure) html+=copyRow(d.disclosure, "문구 복사");
+      html+='</div>';
     }
     $("#mBody").innerHTML=html;
     $("#mBody").scrollTop=0;
@@ -763,9 +784,15 @@ section{margin:26px 0 8px}
   function saveDstate(id, st, memo){
     try{ localStorage.setItem(dkey(id), JSON.stringify({s:st, m:memo||""})); }catch(e){}
   }
-  function allDrafts(){
+  function blogDrafts(){
     var d=DATA.drafts||{};
     return [].concat(d.naver||[], d.published||[], d.files||[]);
+  }
+  function cpaDrafts(){
+    return (DATA.drafts||{}).cpa || [];
+  }
+  function allDrafts(){
+    return blogDrafts().concat(cpaDrafts());
   }
   function draftCard(d){
     var st=dstate(d), cur=ST[st.s];
@@ -787,10 +814,27 @@ section{margin:26px 0 8px}
       '<input class="memo" data-memo="'+esc(d.id)+'" value="'+esc(memo)+'" placeholder="메모 — 예: 썸네일 교체, 공정위 표시 필요" autocomplete="off" />'+
     '</article>';
   }
+  function cpaCard(d){
+    var st=dstate(d), cur=ST[st.s];
+    var n=(d.tags||[]).length;
+    return '<article class="card draft cpa searchable" data-sec="drafts" data-draft="'+esc(d.id)+'" data-status="'+st.s+'">'+
+      '<div class="dhead"><div class="dtitle"><span class="cno">'+esc(d.no||"")+'</span>'+esc(d.title)+'</div>'+
+        '<span class="pill '+cur.pill+'" data-role="dpill">'+cur.label+'</span></div>'+
+      '<div class="prod">'+esc(d.product||"")+'</div>'+
+      '<div class="meta"><span class="chip">'+esc(d.cat)+'</span><span class="chip">태그 '+n+'개</span></div>'+
+      (d.body ? '<div class="dact"><button class="viewbtn" type="button" data-view="'+esc(d.id)+'">📄 초안 보기</button>'+
+        '<span class="bodylen">'+String(d.body).length.toLocaleString()+'자 · '+esc(d.cpaId||"")+'</span></div>' : '')+
+      '<div class="stbar">'+
+        ['draft','fix','done'].map(function(k){
+          return '<button class="stbtn'+(st.s===k?" on":"")+'" data-st="'+k+'" data-for="'+esc(d.id)+'">'+ST[k].label+'</button>';
+        }).join("")+
+      '</div>'+
+    '</article>';
+  }
   function renderDraftFilters(){
     var box=$("#draftFilters");
     if(!box) return;
-    var all=allDrafts();
+    var all=blogDrafts();
     var cnt={draft:0,fix:0,done:0};
     all.forEach(function(d){ cnt[dstate(d).s]++; });
     var list=[{k:"all",l:"전체",n:all.length},{k:"draft",l:"📝 임시저장",n:cnt.draft},{k:"fix",l:"🛠️ 수정필요",n:cnt.fix},{k:"done",l:"✅ 발행완료",n:cnt.done}];
@@ -809,7 +853,11 @@ section{margin:26px 0 8px}
     $("#draftsNaver").innerHTML=d.naver.map(draftCard).join("");
     if($("#draftsPublished")) $("#draftsPublished").innerHTML=(d.published||[]).map(draftCard).join("");
     $("#draftsFiles").innerHTML=d.files.map(draftCard).join("");
-    $("#cntDrafts").textContent=allDrafts().length+"편 · 체크 상태 저장됨";
+    $("#cntDrafts").textContent=blogDrafts().length+"편 · 체크 상태 저장됨";
+    var cpa=cpaDrafts();
+    if($("#draftsCpa")) $("#draftsCpa").innerHTML=cpa.map(cpaCard).join("");
+    if($("#cpaLabel")) $("#cpaLabel").textContent=d.cpaLabel || (cpa.length+"편");
+    if($("#cpaNote")) $("#cpaNote").innerHTML=d.cpaNote || "";
     renderDraftFilters();
   }
 
@@ -959,7 +1007,7 @@ section{margin:26px 0 8px}
       if(ok && node.classList.contains("idea") && ideaCat!=="all"){
         ok = node.getAttribute("data-cat")===ideaCat;
       }
-      if(ok && node.classList.contains("draft") && draftSt!=="all"){
+      if(ok && node.classList.contains("draft") && !node.classList.contains("cpa") && draftSt!=="all"){
         ok = node.getAttribute("data-status")===draftSt;
       }
       node.classList.toggle("hide", !ok);

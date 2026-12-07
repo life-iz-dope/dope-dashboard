@@ -647,9 +647,10 @@ section{margin:26px 0 8px}
         d.titles.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ol></div>';
     }
     html+=mdToHtml(d.body);
-    if(d.tags && d.tags.length){
-      html+='<div class="mtitles" style="margin:16px 0 0"><div class="lbl">발행용 태그 '+d.tags.length+'개 (본문 제외 · 발행 창 입력용)</div>'+
-        copyRow(d.tags.join(", "), "태그 복사")+'</div>';
+    var tagArr = Array.isArray(d.tags) ? d.tags : (typeof d.tags === "string" && d.tags.trim() ? d.tags.split(",").map(function(s){ return s.trim(); }).filter(Boolean) : []);
+    if(tagArr.length){
+      html+='<div class="mtitles" style="margin:16px 0 0"><div class="lbl">발행용 태그 '+tagArr.length+'개 (본문 제외 · 발행 창 입력용)</div>'+
+        copyRow(tagArr.join(", "), "태그 복사")+'</div>';
     }
     if(d.cpaId || d.disclosure){
       html+='<div class="mtitles" style="margin:10px 0 0"><div class="lbl">발행 준비물</div>';

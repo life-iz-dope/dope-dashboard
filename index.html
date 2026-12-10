@@ -879,9 +879,10 @@ section{margin:26px 0 8px}
       return '<button class="fchip'+(draftSt===f.k?" on":"")+'" data-draft-st="'+f.k+'">'+f.l+'<span class="c">'+f.n+'</span></button>';
     }).join("");
     var sum=$("#draftSum");
+    var doneAll=doneCount();
     if(sum) sum.innerHTML='<b style="color:var(--muted)">📝 '+cnt.draft+'</b><b style="color:var(--warn)">🛠️ '+cnt.fix+'</b>'+
       '<span style="font-weight:600;color:var(--muted)">발행완료를 누르면 목록에서 바로 빠집니다</span>'+
-      '<button class="reset-done" type="button" id="doneReset"'+(cnt.done?'':' hidden')+'>발행완료 '+cnt.done+'건 초기화</button>';
+      '<button class="reset-done" type="button" id="doneReset"'+(doneAll?'':' hidden')+'>발행완료 '+doneAll+'건 초기화</button>';
   }
   function renderDrafts(){
     var d=DATA.drafts;

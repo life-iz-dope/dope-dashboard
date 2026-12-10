@@ -310,6 +310,8 @@ section{margin:26px 0 8px}
 .memo::placeholder{color:#a9b1bb}
 .sum{display:flex;gap:10px;flex-wrap:wrap;font-size:12.3px;color:var(--sub);font-weight:700;margin:0 0 10px}
 .sum b{font-weight:800}
+.reset-done{border:0;background:none;color:var(--sub);font:inherit;font-size:12px;font-weight:600;padding:2px 0;margin-left:auto;cursor:pointer;opacity:.8;text-decoration:underline;text-underline-offset:3px}
+.reset-done:hover{opacity:1}
 
 /* voc */
 .voc-item{padding:11px 0;border-top:1px solid var(--line-soft)}
@@ -435,7 +437,7 @@ section{margin:26px 0 8px}
     <div class="card sample" id="sample"></div>
 
     <div class="sec-head jumpanchor" id="draftBlogHead" style="margin-top:28px">
-      <h2>② 블로그 원고 · 임시저장 · 발행</h2>
+      <h2>② 블로그 원고 · 임시저장</h2>
       <span class="cnt" id="cntDrafts"></span>
     </div>
     <div class="banner" id="draftsChecked"></div>
@@ -443,8 +445,6 @@ section{margin:26px 0 8px}
     <div class="fchips" id="draftFilters"></div>
     <div class="sec-head" style="margin:4px 0 10px"><span class="cnt" id="naverLabel"></span></div>
     <div class="grid g2" id="draftsNaver"></div>
-    <div class="sec-head" style="margin:20px 0 10px"><span class="cnt" id="publishedLabel"></span></div>
-    <div class="grid g2" id="draftsPublished"></div>
     <div class="sec-head" style="margin:20px 0 10px"><span class="cnt" id="filesLabel"></span></div>
     <div class="grid g2" id="draftsFiles"></div>
 
@@ -502,6 +502,7 @@ section{margin:26px 0 8px}
     <div class="mbody" id="mBody"></div>
     <div class="mfoot">
       <button class="btn small" id="mCopy" type="button">본문 복사</button>
+      <button class="btn small" id="mDone" type="button">✅ 발행완료</button>
       <span class="hintm">배경을 눌러도 닫힙니다</span>
       <button class="btn small" type="button" data-modal-close>닫기</button>
     </div>
@@ -613,7 +614,7 @@ section{margin:26px 0 8px}
   function collectViews(){
     VIEW={};
     var d=DATA.drafts||{};
-    [].concat(d.naver||[], d.published||[], d.files||[], d.cpa||[]).forEach(regView);
+    [].concat(d.naver||[], d.files||[], d.cpa||[]).forEach(regView);
     ((DATA.sample||{}).items||[]).forEach(regView);
   }
 
@@ -630,8 +631,10 @@ section{margin:26px 0 8px}
       window.scrollTo(0, scrollPos);
     }
   }
+  var curViewId = "";
   function openDraft(id){
     var d=VIEW[id]; if(!d) return;
+    curViewId = id;
     modalReturn=document.activeElement;
     $("#mTitle").textContent=d.title;
     var meta=[];
@@ -671,6 +674,7 @@ section{margin:26px 0 8px}
     $("#draftModal").classList.remove("open");
     $("#mBody").innerHTML="";
     lockScroll(false); modalOpen=false;
+    curViewId="";
     if(modalReturn && modalReturn.focus){ try{ modalReturn.focus({preventScroll:true}); }catch(e){} }
   }
 
@@ -794,13 +798,38 @@ section{margin:26px 0 8px}
   }
   function blogDrafts(){
     var d=DATA.drafts||{};
-    return [].concat(d.naver||[], d.published||[], d.files||[]);
+    return [].concat(d.naver||[], d.files||[]);
   }
   function cpaDrafts(){
     return (DATA.drafts||{}).cpa || [];
   }
   function allDrafts(){
     return blogDrafts().concat(cpaDrafts());
+  }
+  /* 발행완료는 목록에서 바로 빼다 — 상태는 localStorage(dope-draft:{id})에 남는다 */
+  function isPubDone(d){ return dstate(d).s === "done"; }
+  function visibleDrafts(list){ return list.filter(function(d){ return !isPubDone(d); }); }
+  function doneCount(list){
+    if(!list) list = allDrafts();
+    return list.filter(isPubDone).length;
+  }
+  function resetPublished(){
+    var n = 0;
+    try{
+      var keys = [];
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf("dope-draft:") === 0) keys.push(k);
+      }
+      keys.forEach(function(k){
+        var raw = localStorage.getItem(k);
+        var s = "";
+        try{ s = (JSON.parse(raw)||{}).s || ""; }catch(e){}
+        if(s === "done"){ localStorage.removeItem(k); n++; }
+      });
+    }catch(e){}
+    renderDrafts(); applySearch($("#q").value);
+    toast(n ? "발행완료 "+n+"건 다시 보이게 했어요" : "초기화할 발행완료가 없어요");
   }
   function draftCard(d){
     var st=dstate(d), cur=ST[st.s];
@@ -845,26 +874,27 @@ section{margin:26px 0 8px}
     var all=blogDrafts();
     var cnt={draft:0,fix:0,done:0};
     all.forEach(function(d){ cnt[dstate(d).s]++; });
-    var list=[{k:"all",l:"전체",n:all.length},{k:"draft",l:"📝 임시저장",n:cnt.draft},{k:"fix",l:"🛠️ 수정필요",n:cnt.fix},{k:"done",l:"✅ 발행완료",n:cnt.done}];
+    var list=[{k:"all",l:"전체",n:all.length-cnt.done},{k:"draft",l:"📝 임시저장",n:cnt.draft},{k:"fix",l:"🛠️ 수정필요",n:cnt.fix}];
     box.innerHTML=list.map(function(f){
       return '<button class="fchip'+(draftSt===f.k?" on":"")+'" data-draft-st="'+f.k+'">'+f.l+'<span class="c">'+f.n+'</span></button>';
     }).join("");
     var sum=$("#draftSum");
-    if(sum) sum.innerHTML='<b style="color:var(--accent)">📝 '+cnt.draft+'</b><b style="color:var(--warn)">🛠️ '+cnt.fix+'</b><b style="color:var(--good)">✅ '+cnt.done+'</b><span style="font-weight:600;color:var(--muted)">카드에서 직접 눌러 바뀝니다 · 메모는 자동 저장</span>';
+    if(sum) sum.innerHTML='<b style="color:var(--muted)">📝 '+cnt.draft+'</b><b style="color:var(--warn)">🛠️ '+cnt.fix+'</b>'+
+      '<span style="font-weight:600;color:var(--muted)">발행완료를 누르면 목록에서 바로 빠집니다</span>'+
+      '<button class="reset-done" type="button" id="doneReset"'+(cnt.done?'':' hidden')+'>발행완료 '+cnt.done+'건 초기화</button>';
   }
   function renderDrafts(){
     var d=DATA.drafts;
     $("#naverLabel").textContent=d.naverLabel;
-    $("#publishedLabel").textContent=d.publishedLabel;
     $("#filesLabel").textContent=d.filesLabel;
     $("#draftsChecked").textContent="확인: "+(d.checkedAt||"");
-    $("#draftsNaver").innerHTML=d.naver.map(draftCard).join("");
-    if($("#draftsPublished")) $("#draftsPublished").innerHTML=(d.published||[]).map(draftCard).join("");
-    $("#draftsFiles").innerHTML=d.files.map(draftCard).join("");
-    $("#cntDrafts").textContent=blogDrafts().length+"편 · 체크 상태 저장됨";
+    $("#draftsNaver").innerHTML=visibleDrafts(d.naver||[]).map(draftCard).join("");
+    $("#draftsFiles").innerHTML=visibleDrafts(d.files||[]).map(draftCard).join("");
+    var left=blogDrafts().length-doneCount(blogDrafts());
+    $("#cntDrafts").textContent=left+"편 · 체크 상태 저장됨";
     var cpa=cpaDrafts();
-    if($("#draftsCpa")) $("#draftsCpa").innerHTML=cpa.map(cpaCard).join("");
-    if($("#cpaLabel")) $("#cpaLabel").textContent=d.cpaLabel || (cpa.length+"편");
+    if($("#draftsCpa")) $("#draftsCpa").innerHTML=visibleDrafts(cpa).map(cpaCard).join("");
+    if($("#cpaLabel")) $("#cpaLabel").textContent=(d.cpaLabel || (cpa.length+"편")) + (doneCount(cpa) ? " · 발행완료 "+doneCount(cpa)+"편 빠짐" : "");
     if($("#cpaNote")) $("#cpaNote").innerHTML=d.cpaNote || "";
     renderDraftFilters();
   }
@@ -1060,6 +1090,15 @@ section{margin:26px 0 8px}
 
   function bindDraftCheck(){
     document.addEventListener("click", function(e){
+      if(e.target.closest("#doneReset")){ resetPublished(); return; }
+      if(e.target.closest("#mDone")){
+        if(!curViewId) return;
+        saveDstate(curViewId, "done", dstate({id:curViewId}).m);
+        closeDraft();
+        renderDrafts(); applySearch($("#q").value);
+        toast("발행완료 · 목록에서 뺐어요");
+        return;
+      }
       var b=e.target.closest(".stbtn[data-st]");
       if(!b) return;
       var card=b.closest(".draft[data-draft]");
@@ -1069,6 +1108,11 @@ section{margin:26px 0 8px}
       var memoInput=$('[data-memo="'+id+'"]', card);
       var ok=ST[st] ? st : "draft";
       saveDstate(id, ok, memoInput ? memoInput.value : "");
+      if(ok === "done"){
+        renderDrafts(); applySearch($("#q").value);
+        toast("발행완료 · 목록에서 뺐어요");
+        return;
+      }
       card.setAttribute("data-status", ok);
       var pill=$('[data-role="dpill"]', card);
       if(pill){ pill.className="pill "+ST[ok].pill; pill.textContent=ST[ok].label; }

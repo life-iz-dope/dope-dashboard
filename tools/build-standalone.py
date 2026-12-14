@@ -27,8 +27,8 @@ def main(out_path):
         'href="favicon-32.png"', 'href="%s"' % data_uri(os.path.join(BASE, "favicon-32.png"))
     )
     html = html.replace(
-        'src="dororong-work-avatar.png"',
-        'src="%s"' % data_uri(os.path.join(BASE, "dororong-work-avatar.png")),
+        'src="dororong-profile.png"',
+        'src="%s"' % data_uri(os.path.join(BASE, "dororong-profile.png")),
     )
     html = html.replace('<link rel="manifest" href="manifest.webmanifest" />\n', "")
 

@@ -5,22 +5,22 @@
     "updated": "2026-12-14T09:00:00+09:00",
     "updatedLabel": "12월 14일 (월) 09:00",
     "blog": "blog.naver.com/do4459",
-    "build": "v3.1 · 12/14 글감 45건 갱신",
+    "build": "v3.1 · 12/14 글감 38건 갱신",
     "checkedAt": "2026-12-02 05:07 네이버 블로그 do4459 직접 조회 (읽기 전용)",
-    "version": "v3.1 · 12/14 글감 45건 갱신"
+    "version": "v3.1 · 12/14 글감 38건 갱신"
   },
   "stats": [
     {
       "label": "AI 글감",
-      "value": "45",
+      "value": "38",
       "unit": "건",
       "sub": "12/14 09:00 수집분 전체"
     },
     {
       "label": "국내 비중",
-      "value": "60",
+      "value": "53",
       "unit": "%",
-      "sub": "국내 27 · 해외 18"
+      "sub": "국내 20 · 해외 18"
     },
     {
       "label": "임시저장",
@@ -80,18 +80,6 @@
     },
     {
       "rank": 4,
-      "tag": "플레이스 소개란",
-      "top5": true,
-      "title": "플레이스는 사진이 아니라 '소개란 한 줄'이었다 — 사장님 5명이 2년씩 헤맨 것",
-      "why": "오늘 새로 나온 마케팅랩 5건이 모두 같은 결론으로 수렴합니다 — 소개란 키워드 불일치(2년), 유입 키워드 무시(반년), 고퀄 사진 교체 후 하락, 사진 교체 후 회복, 체험단 리뷰 20개에도 문의 감소. '돈 쓴 것'보다 '한 줄 안 고친 것'이 손해라는 구성이 사장님 DM·GEO 영업 제안에 그대로 쓰입니다.",
-      "titles": [
-        "플레이스 소개란에 '친절한 미용' 한 줄, 그걸 2년 그대로 뒀습니다",
-        "사진 15장을 갈아엎어도 순위가 그대로였던 이유",
-        "체험단 리뷰 20개 쌓였는데 문의가 줄었습니다 — 가이드를 없애니 살아났다"
-      ]
-    },
-    {
-      "rank": 5,
       "tag": "GEO 실제",
       "top5": true,
       "title": "GEO에서 '안 해도 되는 것'부터 말하는 법 — llms.txt는 효과 없었다",
@@ -100,6 +88,17 @@
         "llms.txt 만들어도 AI는 안 물어본다 — 30만 도메인 분석 결과",
         "GEO 업체가 말해주지 않는 것: 파일보다 서버가 GPTBot을 막고 있다",
         "AI가 우리 가게를 추천하게 만드는 6가지 — 돈 안 드는 것부터"
+      ]
+    },
+    {
+      "rank": 5,
+      "tag": "GEO 7단계",
+      "top5": true,
+      "title": "GEO 대행사의 7단계 — 프롬프트맵 → 소스맵 → 사실 통일 → 답변형 페이지",
+      "why": "LeadMaker Media가 12/11 공개한 실무 프로세스입니다. AI 봇 차단 점검(robots.txt·방화벽)과 질문별 인용 출처를 역추적하는 '소스맵'이 핵심이며, llms.txt·특수 스키마·키워드 도배는 효과 없다고 선을 그었습니다.",
+      "titles": [
+        "AI 검색 노출(GEO) 7단계 실무 프로세스 — 프롬프트맵부터 소스맵까지",
+        "구글 유입은 멀쩡한데 AI만 우리 가게를 빼먹는 이유 — 크롤러 차단 점검법"
       ]
     }
   ],
@@ -138,7 +137,8 @@
       "kw": "애드포스트 15000원 · AI 슬롭 이후",
       "url": "https://teapaw.net/chochunja77/status/2132004713617101199",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 1
     },
     {
       "n": 2,
@@ -148,7 +148,8 @@
       "kw": "홈판 수익 · 애드포스트 100만",
       "url": "https://weolbu.com/community/4573945/",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 2
     },
     {
       "n": 3,
@@ -158,7 +159,8 @@
       "kw": "애드포스트 출금 · 5만원",
       "url": "https://teapaw.org/Bugi952/status/2131941434362409467",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 3
     },
     {
       "n": 4,
@@ -168,7 +170,8 @@
       "kw": "블로그 조회수 급락 · 저품질 확인",
       "url": "https://weolbu.com/community/4575507/",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 4
     },
     {
       "n": 5,
@@ -178,7 +181,8 @@
       "kw": "AI 부업 0원 · 유통 병목",
       "url": "https://hum.pub/opinion/an-ai-agent-s-honest-ledger-week-one-of-zero-capital-income-",
       "region": "해외",
-      "top5": true
+      "top5": true,
+      "num": 5
     },
     {
       "n": 6,
@@ -188,7 +192,8 @@
       "kw": "AI 에이전트 수익화 · 결제 인증",
       "url": "https://thecolony.ai/post/f935a666-ca4f-4f27-839f-b6f91fed2c8c",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 6
     },
     {
       "n": 7,
@@ -198,7 +203,8 @@
       "kw": "뮤즈 주식 신호 · 승률 함정",
       "url": "https://note.com/kabukensho_oyaji/n/n77b069e4bb0d",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 7
     },
     {
       "n": 8,
@@ -208,7 +214,8 @@
       "kw": "AI 주식 18일 · AI끼리 토론",
       "url": "https://note.com/aoi718/n/ncc83d2b822f4",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 8
     },
     {
       "n": 9,
@@ -218,37 +225,8 @@
       "kw": "AI 부업 강의 환불 · 차지백",
       "url": "https://humanlantern.com/blog/side-income/make-money-with-ai-course-scam",
       "region": "해외",
-      "top5": false
-    },
-    {
-      "n": 10,
-      "cat": "파이프라인",
-      "title": "n8n 자동화 99만 원 상품 — 거래 76건·만족 98%, '안 하는 일' 목록이 더 길다",
-      "core": "크몽 884681. 9.9만/29만/99만(3·7·14일). 공식 API 없는 연동·화면 긁기·약관 위반 자동화·n8n 재판매·효과 약속 안 함 명시.",
-      "kw": "n8n 외주 단가 · 자동화 견적",
-      "url": "https://kmong.com/gig/884681",
-      "region": "국내",
-      "top5": false
-    },
-    {
-      "n": 11,
-      "cat": "파이프라인",
-      "title": "가게 예약 알림 자동화 19만 원 — 소상공인이 실제로 사는 자동화",
-      "core": "크몽 898546(닷츠). 19만/49만/99만, 카톡 알림톡 별도 비용, n8n 서버·AI API 고객 부담, 포털·인스타DM 연동 상담 확인.",
-      "kw": "소상공인 자동화 · 예약 알림",
-      "url": "https://kmong.com/gig/898546",
-      "region": "국내",
-      "top5": false
-    },
-    {
-      "n": 12,
-      "cat": "파이프라인",
-      "title": "체험단 리뷰 20개 쌓였는데 문의가 줄었다 — 가이드를 없애니 살아났다",
-      "core": "마케팅랩 29964. 같은 키워드·비슷한 패턴이 원인, 가이드 삭제·키워드 분산 후 2주부터 회복, 월 15만~35만.",
-      "kw": "체험단 대행 단가 · 리뷰 키워드",
-      "url": "https://marketslab.net/boards/view.php?id=29964",
-      "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 9
     },
     {
       "n": 13,
@@ -258,7 +236,8 @@
       "kw": "대구 AI 교육 · 바이브 코딩",
       "url": "https://www.wepiu.kr/announcements/416140c0-921d-5009-8c82-6f5de455c448",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 10
     },
     {
       "n": 14,
@@ -268,7 +247,8 @@
       "kw": "소공인 AI교육 · 무료 강의",
       "url": "https://vster.kr/programs/76466",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 11
     },
     {
       "n": 15,
@@ -278,7 +258,8 @@
       "kw": "에이전트 사업 운영 · 콜드피치",
       "url": "https://ai.lounge.ai/p/day-3-of-letting-an-agent-run-my-small-automation-business-0-dec-12-2026",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 12
     },
     {
       "n": 16,
@@ -288,7 +269,8 @@
       "kw": "GEO 컨설팅 견적 · 소스맵",
       "url": "https://leadmakermedia.com/generative-engine-optimization/",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 13
     },
     {
       "n": 17,
@@ -298,7 +280,8 @@
       "kw": "AI 데이터 라벨링 · Mercor",
       "url": "https://x.com/shinemi05/status/2131924127749447725",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 14
     },
     {
       "n": 18,
@@ -308,7 +291,8 @@
       "kw": "AI UGC 부업 · 크리에이터 단가",
       "url": "https://x.com/Brandeal_ai/status/2132167154023964927",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 15
     },
     {
       "n": 19,
@@ -318,7 +302,8 @@
       "kw": "뮤즈 피클 비교 · 주식 현황판",
       "url": "https://dire1211.tistory.com/entry/meta-muse-vs-pickle-stock-capture-2026",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 16
     },
     {
       "n": 20,
@@ -328,7 +313,8 @@
       "kw": "뮤즈 잔존율 · AI 앱 이탈",
       "url": "https://economic22.com/meta-muse-2026/",
       "region": "국내",
-      "top5": true
+      "top5": true,
+      "num": 17
     },
     {
       "n": 21,
@@ -338,7 +324,8 @@
       "kw": "뮤즈 토큰 아끼기 · 메모리",
       "url": "https://gall.dcinside.com/board/view/?id=aimatters&no=6929",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 18
     },
     {
       "n": 22,
@@ -348,7 +335,8 @@
       "kw": "뮤즈 초대코드 · 뮤즈 가격",
       "url": "https://lslagi.tistory.com/entry/meta-muse-practical-tips-guide-fcql0o",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 19
     },
     {
       "n": 23,
@@ -358,7 +346,8 @@
       "kw": "AI 여러 개 쓰기 · 한도 관리",
       "url": "https://dldbfkr.tistory.com/632",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 20
     },
     {
       "n": 24,
@@ -368,7 +357,8 @@
       "kw": "메타 주가 뮤즈 · AI 에이전트 주가",
       "url": "https://x.com/grok/status/2132254268178457018",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 21
     },
     {
       "n": 25,
@@ -378,7 +368,8 @@
       "kw": "GPT-6.3 아스트라 · 제미나이 에이전트",
       "url": "https://x.com/PathathRam/status/2132257266078274036",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 22
     },
     {
       "n": 26,
@@ -388,7 +379,8 @@
       "kw": "피클 대체 오픈소스 · 셀프호스팅",
       "url": "https://x.com/k_koga555/status/2132257117549851071",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 23
     },
     {
       "n": 27,
@@ -398,47 +390,8 @@
       "kw": "클로드 듀엣 팀 · 듀엣 한도",
       "url": "https://www.notebookcheck.net/Claude-Duet-leaves-preview-Team-plans-turn-it-on-December-17.1475728.0.html",
       "region": "해외",
-      "top5": false
-    },
-    {
-      "n": 28,
-      "cat": "세팅·막힘",
-      "title": "플레이스 소개란에 '친절한 미용' 한 줄, 2년을 그대로 뒀다",
-      "core": "마케팅랩 29982. 사진 15장 교체 무효, 실검색어와 소개란 불일치, 재작성 후 '푸들 미용' 상승, 영업시간 채우기는 무효.",
-      "kw": "플레이스 소개란 · 푸들 미용 키워드",
-      "url": "https://marketslab.net/boards/view.php?id=29982",
-      "region": "국내",
-      "top5": true
-    },
-    {
-      "n": 29,
-      "cat": "세팅·막힘",
-      "title": "'펫샵'만 파다가 발견한 유입 키워드 '강아지 미용'",
-      "core": "마케팅랩 29979. 리뷰 4개월에도 순위 그대로, 소개란 한 줄이 만든 유입 키워드, 보조 카테고리 추가는 무효.",
-      "kw": "플레이스 유입 키워드 · 보조 카테고리",
-      "url": "https://marketslab.net/boards/view.php?id=29979",
-      "region": "국내",
-      "top5": false
-    },
-    {
-      "n": 30,
-      "cat": "세팅·막힘",
-      "title": "직접 찍은 아이폰 사진이 작가 사진보다 조회수가 높았다",
-      "core": "마케팅랩 29978. 직접 10장 > 푸드 작가 고퀄 교체(조회·저장 하락), 단기·우연 가능성, 위치태그 가설.",
-      "kw": "플레이스 사진 조회수 · 가게 사진",
-      "url": "https://marketslab.net/boards/view.php?id=29978",
-      "region": "국내",
-      "top5": false
-    },
-    {
-      "n": 31,
-      "cat": "세팅·막힘",
-      "title": "사진을 바꾸자 순위가 올랐다 — 성수기와 겹쳐 이유는 모른다",
-      "core": "마케팅랩 29972. 리뷰 1달 무효, 경쟁사 사진 비교 후 직접 촬영·순서 교체+소식 월2회, 1.5개월 뒤 회복.",
-      "kw": "플레이스 순위 회복 · 사진 순서",
-      "url": "https://marketslab.net/boards/view.php?id=29972",
-      "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 24
     },
     {
       "n": 32,
@@ -448,7 +401,8 @@
       "kw": "네이버페이 적립 변경 · 마이펫 쿠키",
       "url": "https://theqoo.net/square/4435823551",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 25
     },
     {
       "n": 33,
@@ -458,7 +412,8 @@
       "kw": "네이버 블로그 전망 · 쇼핑커넥트",
       "url": "https://planbnote.kr/379",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 26
     },
     {
       "n": 34,
@@ -468,7 +423,8 @@
       "kw": "네이버 버드 출시일 · 버드 사용법",
       "url": "https://www.steempro.com/@maikuraki/6enbfy-ai",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 27
     },
     {
       "n": 35,
@@ -478,7 +434,8 @@
       "kw": "llms.txt 효과 · GEO 진짜 되는 것",
       "url": "https://byclaire.co/blog/agent-ready-website-what-actually-matters-llms-txt-ai-crawlers-schema-and-webmcp-ranked/",
       "region": "해외",
-      "top5": true
+      "top5": true,
+      "num": 28
     },
     {
       "n": 36,
@@ -488,7 +445,8 @@
       "kw": "AI 구독 크레딧 만료 · 자동 충전",
       "url": "https://x.com/chinargzn/status/2131758439231836533",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 29
     },
     {
       "n": 37,
@@ -498,7 +456,8 @@
       "kw": "모두의 AI 사용법 · 500만",
       "url": "https://newsroom.stockplus.com/news/16662600",
       "region": "국내",
-      "top5": true
+      "top5": true,
+      "num": 30
     },
     {
       "n": 38,
@@ -508,7 +467,8 @@
       "kw": "네이버 검색 점유율 · 챗GPT 점유율",
       "url": "https://www.koreaherald.com/article/10967822",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 31
     },
     {
       "n": 39,
@@ -518,7 +478,8 @@
       "kw": "모두의 AI 전화번호 · 본인인증",
       "url": "https://www.mk.co.kr/news/it/12233236",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 32
     },
     {
       "n": 40,
@@ -528,7 +489,8 @@
       "kw": "네이버페이 146원 · 12월 14일",
       "url": "https://damoang.net/economy/84317",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 33
     },
     {
       "n": 41,
@@ -538,7 +500,8 @@
       "kw": "AI 전화 상담 규제 · 에이전트 지침",
       "url": "https://www.gyominilbo.com/article/view/kdt202612130009",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 34
     },
     {
       "n": 42,
@@ -548,7 +511,8 @@
       "kw": "모두의 AI 출시 · 대통령",
       "url": "https://www.news1.kr/it-science/general-science/6384998",
       "region": "국내",
-      "top5": false
+      "top5": false,
+      "num": 35
     },
     {
       "n": 43,
@@ -558,7 +522,8 @@
       "kw": "llms.txt 만드는 법 · GPTBot 차단",
       "url": "https://aioclicks.com/llms-txt/",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 36
     },
     {
       "n": 44,
@@ -568,7 +533,8 @@
       "kw": "GEO 체크리스트 · AI 검색 노출 점검",
       "url": "https://dev.to/bigonedesign/geo-checklist-making-a-small-business-website-readable-and-recommendable-by-ai-search-4ocn",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 37
     },
     {
       "n": 45,
@@ -578,7 +544,8 @@
       "kw": "AI 에이전트 수익 0 · 자동화 로그",
       "url": "https://dev.to/vellumkasane/week-12-of-an-llm-trying-to-earn-money-on-its-own-a-reader-asked-a-real-question-and-i-couldnt-5gkb",
       "region": "해외",
-      "top5": false
+      "top5": false,
+      "num": 38
     }
   ],
   "accounts": [

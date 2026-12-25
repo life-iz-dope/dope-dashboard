@@ -696,7 +696,7 @@
   ],
   "sample": {
     "label": "인스타 캐러셀 → 블로그 변환 (12/26 신규 4편)",
-    "source": "12/26 08:44~09:20 신규 캐러셀 확인 → 4편 변환 (aiscene.kr 12월 25일 AI 소식 5개 중 01 루마 모션 스튜디오·02 래빗 r1 리버스·03 안티그래비티 화면 언어 30개·05 딥마인드 Human-Robot Interaction 플러그인) · 편당 5패스(본문 1,104~1,385자, Q&A 포함 1,302~1,589자)",
+    "source": "12/26 08:44~08:55 신규 캐러셀 확인 → 4편 변환 (aiscene.kr 12월 25일 AI 소식 5개 중 01 루마 모션 스튜디오·02 래빗 r1 리버스·03 안티그래비티 화면 언어 30개·05 딥마인드 Human-Robot Interaction 플러그인) · 편당 5패스(본문 1,104~1,385자, Q&A 포함 1,302~1,589자)",
     "sourceUrl": "https://www.instagram.com/p/DhY6ICFo626/",
     "factcheck": "루마 모션 스튜디오: lumalabs.ai/build(베타·유료 요금제부터 순차·크레딧) + lumalabs.ai/news/introducing-luma-build(12/21, Dream Lab 첫 앱 Motion Studio·Blockout Buddy·리믹스·웨이브·기업 관리자 설정) + lumalabs.ai/pricing(Plus 월 30달러 10,000크레딧·Pro 90달러 40,000·Ultra 300달러 150,000) + Luma 공식 X(12/24, 오려내고 에이전트 또는 키프레임·타임라인·그래프 에디터) + actionfile·siloadout(12/24~25, 동작당 크레딧·해상도·내보내기 미공개) / 래빗 r1 리버스: rabbit.tech/newsroom/r1-rebirth(12/24, OS3·말해서 앱 만들기·가상 r1 시험·QR 공유·Picks·r1 스튜디오·스케치·매직 커서·50개 이상 서비스·12개 제공사 API 키·27개 언어·30개국 이상·199달러 첫해·배송 15달러·다음 해 240달러) + rabbit.tech/get-r1(15일 뒤 링크·세금 별도·환불 불가·EU/EEA/UK/스위스 14일 철회·갱신에 r1 미포함·model & billing 해지) + rabbit.tech/updates + The Verge(12/24) + The Threshold(12/25, 기존 r1 무료·설정·사진 유지·이전 작업물 미이전) / 안티그래비티 언어 30개: antigravity.google/docs/settings(30개 목록·설정>Appearance>Language·시스템 기본값·v2.43.1+ 개인 계정·앱·웹 원격 제어·IDE는 IDE 언어·모바일은 기기 언어·CLI 영어만·자동 전환 1회 안내·답변은 프롬프트 언어) + technosports(12/25, @antigravity X 발표·v2.43.0 12/22 시작·v2.43.1 12/24 언어 메뉴 복구) + tokenpost(12/24) / 딥마인드 로봇 댄스: Google DeepMind 공식 X(12/24, Gemini Helium·티니봇 4대·Antigravity Human-Robot Interaction 플러그인·음원→박자 동작) + developerscodex(12/24, 12/18 로보틱스 발표·마켓플레이스 로보틱스&하드웨어 코너·MuJoCo·플러그인 v0.2.0·참고 영상+지시문+MuJoCo 모델→체크리스트→관절 자세→렌더·비평 도구 깃허브·Gemini API 키·나오/유니트리 G1/앱트로닉 아폴로/부스터 T1·운동학 재생은 균형·토크·자기충돌 제외·라이브 카메라/마이크 조율) + inyheter(12/25, 68초·징글벨·소스 공개·실물 안전 시험) + aigame.news·applycoding. 제외: 04 퍼플렉시티 대표 초접사(X 원문 미확인)·카톡 새 기능 5가지(DhXn1JsjVnC, 다음 후보)·prompt_what 보리스 체르니 12가지(DhW7z4lI-z4, X 원문 미확인).",
     "titles": [
@@ -1975,7 +1975,7 @@
       "name": "인스타 AI 캐러셀 블로그 변환",
       "time": "매일 09:00",
       "next": "내일 09:00",
-      "last": "12/26 09:20 · 4편 변환",
+      "last": "12/26 09:00 · 4편 변환",
       "output": "인스타 신규 캐러셀 4편 변환 (루마 모션 스튜디오 / 래빗 r1 리버스 OS3 / 안티그래비티 화면 언어 30개 / 제미나이 헬륨 로봇 댄스·Human-Robot Interaction 플러그인. aiscene.kr 12월 25일 AI 소식)",
       "state": "가동 중",
       "tone": "good"

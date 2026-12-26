@@ -215,7 +215,7 @@
    "title": "MCP 유료 서버 3,300곳을 30일 추적했더니 — 882개 지갑에 345,193건, 총 $8,142.66",
    "core": "LLM Digest(12/26, HN·Toolrator). Official MCP Registry 유료 서버 3,300개 중 1,468개가 유효 메인넷 스테이블코인 지갑 반환, 공개 내역 있는 고유 지갑 882개. 11/25~12/26 유입 $8,142.66(상한값), $100 초과 4건이 22.2%(빼면 $6,338.55), 대부분 10센트 미만. api.m2mcent.com은 서버 275개를 지갑 하나에 연결했는데 $0.18. 누적 유입 94.8%가 지갑 3곳, 최근 30일 합계 $70.79.",
    "kw": "MCP 유료 서버 · AI 에이전트 결제 · MCP 수익",
-   "url": "https://www.llm-digest.com/ko/daily/2026-12-26",
+   "url": "https://toolrator.org/research/x402-mcp-revenue",
    "top5": false
   },
   {
@@ -402,7 +402,7 @@
    "title": "Garry Tan, 코딩 에이전트 스웜 스레드 165개→24개로 줄여도 머지 결과는 같고 테스트 실행은 69% 감소",
    "core": "LLM Digest(12/26, Dex Horthy 인용·자체 보고). 동시 스레드를 24개로 줄이자 머지된 변경 수는 같고 테스트 실행만 69% 줄었다. 비용·토큰을 줄이는 동시성 상한 사례. 같은 브리핑: Artificial Analysis가 Terminal-Bench 4.1을 mini-SWE-agent 3.1.0으로 이전해 이전 점수와 비교 불가.",
    "kw": "코딩 에이전트 스웜 · Garry Tan · 에이전트 동시 실행",
-   "url": "https://www.llm-digest.com/ko/daily/2026-12-26",
+   "url": "https://x.com/dexhorthy/status/2136553953068466184",
    "top5": false
   },
   {
@@ -490,7 +490,7 @@
    "title": "코딩 에이전트에 필요한 도구는 Bash 하나뿐이다 — read·write·edit을 빼도 같은 품질, 단계는 더 적었다",
    "core": "LLM Digest(12/26, HN). GPT-6.3 Astra·Opus 5.6에 따옴표·백틱·Makefile 탭·Windows 줄바꿈 함정 10개를 4도구 vs bash만으로 각 3회. bash만 쓴 경우 같은 검사 통과 수준으로 더 적은 단계. 소형 GPT 3종은 30개 중 26개로 동일. 작성자의 Claude Code 8주 기록에서 Opus 5.6 edit 5건은 전부 메모리 노트, 코드 편집 0건.",
    "kw": "코딩 에이전트 도구 · Claude Code 도구 · bash 에이전트",
-   "url": "https://www.llm-digest.com/ko/daily/2026-12-26",
+   "url": "https://ytimesy.com/blog/bash-only",
    "top5": false
   },
   {
@@ -501,7 +501,7 @@
    "title": "'1.570,04' 같은 루마니아식 가격을 소형 에이전트가 읽으면 — 지역 형식 오류 12.6% vs 일반 4.9%",
    "core": "LLM Digest(12/26, HN·Zenodo·Hugging Face). Qwen3 4B가 접근성 트리로 폼을 채움. 864회 중 862회 종료: 지역 형식 오류 18/143(12.6%), 일반 7/144(4.9%), 차이 7.14%p(95% CI −20.14~+2.78로 단정 불가). 오류 75건 중 천 단위 점 때문은 14건, 상품 예약 실패는 지역 형식에서만 21회. 미리보기는 282쌍 중 281쌍에서 결과를 못 바꿈.",
    "kw": "AI 가격 입력 오류 · 에이전트 폼 작성 · 숫자 형식",
-   "url": "https://www.llm-digest.com/ko/daily/2026-12-26",
+   "url": "https://robertvindgardos.com/research/lost-in-locale",
    "top5": false
   },
   {

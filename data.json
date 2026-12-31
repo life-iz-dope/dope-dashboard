@@ -674,7 +674,7 @@
  ],
  "sample": {
   "label": "인스타 캐러셀 → 블로그 변환 (1/1 신규 4편)",
-  "source": "1/1 08:42~09:40 신규 캐러셀 확인 → 4편 변환 (aiscene.kr 12월 31일 AI 소식 5개 중 01 그록 5 베타·02 엔비디아 씬애니싱·03 힉스필드 페어리 테일즈·04 나고야 3D) · 편당 5패스(Q&A 포함 1,303~1,338자)",
+  "source": "1/1 08:42~08:51 신규 캐러셀 확인 → 4편 변환 (aiscene.kr 12월 31일 AI 소식 5개 중 01 그록 5 베타·02 엔비디아 씬애니싱·03 힉스필드 페어리 테일즈·04 나고야 3D) · 편당 5패스(Q&A 포함 1,303~1,338자)",
   "sourceUrl": "https://www.instagram.com/p/DhoW3LlDSOn/",
   "factcheck": "그록 5: elonmuskarchive(X 12/31 01:01Z, 이름 그록 5·선택 사용자 베타)+teslanorth(12/30, 테슬라·스페이스X 일부 시험·점수/비교 모델 비공개·within SpaceX, Tesla and trusted partners·그록 4.7이 공개 최신·3.6조 파라미터 모델 12/24 훈련 시작 20일·4.8 새 이름 여부 미언급)+cryptobriefing(12/31, 독립 확인 불가)+theverge(12/31, SpaceX 베타 발표·안전 문구·아동 성 착취물·비동의 합성 영상 소송) / 씬애니싱: arxiv.org/abs/2611.25340(11/19, 에이전트가 블렌더 코드 작성·개별 메시·조명·움직임 피팅·100장면·움직임 IoU 0.89~0.98·한계: 상용 모델 필요·비가시 영역 추정·컷 통합 미해결·비정형 움직임 물결 제외·코드 추후 공개)+research.nvidia.com/labs/rtr/project/sceneanything(편집 가능한 블렌더 장면·텍스트→비디오 결합) / 힉스필드: karasukami(12/31 JST, 53분·동화 4편 목록·8명·오퍼스 5.6+힉스필드 애니 스튜디오·사흘·약 6만 달러·MCP /anime-studio)+threads @higgsfield.ai(회사 발표, 댓글 FAIRYTALE)+promoteindex(12/31, 클링 4.5 기반·회사 주장이며 감사 예산 아님·준비/편집 시간·폐기분·6만 달러 범위 미공개)+vfxbreakdown+headsupai / 나고야 3D: madewiththreejs(tatsu_studio X 12/31, Claude Code·Blender·국토교통성 PLATEAU·3만 동 이상 실제 위치·높이·나고야성 천수각 실측 도면·아침/저녁/밤·Three.js·휴대폰 스틱/PC 방향키·nagoya-sky-view.pages.dev·50초 영상)+mlit.go.jp/plateau/open-data(무료 개방·G공간정보센터 배포·2021년 56개 도시→300개 안팎)+ckan(名古屋市 2022년도 CityGML 2.8GB·3DTiles 1.7GB·상업 이용 가능·LOD0~2)+front.geospatial.jp(12/29~1/3 24시 서비스 일시정지). 미변환 후보: aiscene Dhm9yZ8o6uJ(12월 깃허브 1위 버그 수정 도구)·DhoW3LlDSOn 05 마잣 1.4(원문 확인됨, 다음 회차)·Dhh7Bl2jdHU(택배 접수증 사기 예방). DhnEmBCI1OG는 AI 소재 아님.",
   "titles": [
